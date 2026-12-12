@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Deep division in a fixed trace kernel and two-norm obstructions},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zp}{\mathbf Z_p}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Qp}{\mathbf Q_p}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\title{Deep division in a fixed trace kernel\\and two-norm obstructions in independent extensions}
+\author{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\quad\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\\[2pt]\small Research note for MathDB problem \#355259}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E/K$ be an elliptic curve with full $p$-adic Galois image, $p\geq5$, and residual Selmer dimension $s>0$. We fix one cyclic degree-$p$ trace kernel $A$ of dimension $p-1$ with finite primary Tate--Shafarevich group. For every $b\geq1$ we construct independently ramified cyclic degree-$p^b$ base changes $F_b/K$ with $E(LF_b)=E(K)$ and
+\[
+\Sha(A/F_b)[p^\infty]\simeq
+ (\Zp[\zeta_p]/(\zeta_p-1)^{1+b(p-1)})^s.
+\]
+In particular the original primary group is exactly the $p^b$-multiple subgroup after restriction. We compute the corestriction on these deep roots, using a three-component cohomological descent and a group-ring norm calculation. A transverse-prime construction makes that corestriction equal to multiplication by $p^b$ followed by inverse restriction. A scalar-prime pencil, when $s\geq2$, realizes a finer, explicit linear operator. We obtain an exact subspace of base primary classes admitting simultaneous zero norms of a $p^b$-th root in the compositum; its dimension is at most the actual Mordell--Weil rank, independently of the divisible Sha corank. We explain why divisibility in the original Sha does not imply this simultaneous lifting condition. All finiteness statements for auxiliary varieties are proved arithmetically; no finiteness hypothesis on the original Sha or analytic special-value comparison is made.
+\end{abstract}
+
+\section{Statement and notation}
+Let $K$ be a number field, $E/K$ an elliptic curve and $p\geq5$. We assume the image on $T_pE$ is $\operatorname{GL}_2(\Zp)$. Put
+\[
+ V=E[p],\qquad D=\Sel_p(E/K),\qquad s=\dim_{\Fp}D,\qquad r=\rk E(K).
+\]
+For a number field $P$ over $K$ write $X_P=\Sha(E/P)[p^\infty]$, $X=X_K$, and let $D_P=\Sel_p(E/P)$. The Kummer sequence is
+\begin{equation}\label{eq:kummer}
+ 0\longrightarrow P_0:=E(K)/pE(K)\longrightarrow D
+ \xrightarrow{q} X[p]\longrightarrow0.
+\end{equation}
+Here and below $P_0$ denotes the Kummer image, not a field. Since the residual representation is irreducible, $E(K)[p]=0$ and $\dim P_0=r$. Standard finite descent gives $X\simeq(\Qp/\Zp)^d\oplus X_{\rm nd}$ for a finite primary group $X_{\rm nd}$, where $d$ may be unknown and positive. No proof below sets $d=0$. We use the usual local Kummer conditions, local Tate duality, Poitou--Tate comparison of Selmer groups, class field theory, Chebotarev and the Cassels--Tate pairing on the finite quotient by the maximal divisible subgroup \cite{milne,ps,ms,serrelocal}.
+
+For a cyclic extension $P/Q$ of degree $p$, define
+\[
+ A(P/Q)=\ker(\Tr:\Res_{P/Q}E\longrightarrow E).
+\]
+Its dimension is $p-1$. It has a cyclotomic action by $\mathcal O=\Zp[\zeta_p]$ on its primary groups, where $\lambda=\zeta_p-1$ is the difference of a chosen cyclic generator and the identity. If $L/K$ is fixed, $F/K$ is linearly disjoint from $L$ and $M=LF$, then $A(L/K)_F=A(M/F)$. We use additive notation for the Galois action on cohomology and for norms. An identity such as $N_H=\sum_{h\in H}h$ is an identity in the integral group ring, whereas $\cor_{P/Q}$ is a map to the group over $Q$.
+
+\begin{theorem}[Fixed kernel, integral division and the two norms]\label{thm:main}
+Suppose $s>0$. Fix an identification of $D$ with the vector space underlying $\mathbf F_{p^s}$. There is a single cyclic degree-$p$ field $L/K$ such that the following holds. Put $A=A(L/K)$ and $T=\Sha(A/K)[p^\infty]$, identified with $D$ by diagonal $E[p]$-descent. Then $A(K)=0$ and $T=T[\lambda]\simeq\Fp^s$.
+
+For every $n\geq1$ there exist infinitely many cyclic degree-$p^n$ fields $F_n/K$, disjoint from $L$, with ramification disjoint from that of $L$. Let $F_b\subseteq F_n$ have degree $p^b$, $M_b=LF_b$ ($F_0=K$, $M_0=L$), and $S_b=\Sha(A/F_b)[p^\infty]$. All $E(M_b)=E(K)$, $A(F_b)=0$, and restriction on $X$ into any subfield of $M_n$ is injective. The divisible coranks of all these $X_P$ equal $d$. For $0\leq b\leq n$,
+\begin{equation}\label{eq:module}
+ S_b\simeq(\mathcal O/\lambda^{1+b(p-1)})^s,\qquad
+ p^b S_b=S_b[\lambda]=\res_{F_b/K} T.
+\end{equation}
+For every $1\leq b\leq n$ the corestriction satisfies
+\begin{equation}\label{eq:core}
+ \cor_{F_b/K} z = C\bigl(\res_{F_b/K}^{-1}(p^b z)\bigr)
+ \qquad (z\in S_b),
+\end{equation}
+where $C$ is an explicitly specified automorphism of $T=D$. There are two choices of the construction:
+\begin{enumerate}
+\item \textbf{Transverse choice, all $s>0$.} The field $F_n$ ramifies at $s$ good primes with unipotent residual Frobenius, at which the ordinary $D$ has independent localization coordinates. In this case $C=1$.
+\item \textbf{Scalar choice, $s\geq2$.} Fix any $u\in\mathbf F_{p^s}\setminus\Fp$. The field $F_n$ ramifies at one good scalar-Frobenius prime. In this case $C$ is multiplication by $1-u^{p-1}$ on $D=\mathbf F_{p^s}$.
+\end{enumerate}
+In either choice the ramified primes are away from $p$, all places above $p$ and of bad reduction split completely, and every fixed finite set of places can be required to split in both fields by imposing it when choosing $L$.
+
+Let $J_b$ be the subgroup of $X[p]$ consisting of $x$ for which there is $y\in X_{M_b}$ with
+\begin{equation}\label{eq:joint}
+ p^b y=\res_{M_b/K}x,\qquad
+ \cor_{M_b/F_b}y=0,\qquad \cor_{M_b/L}y=0.
+\end{equation}
+Then the following exact formula and bound hold:
+\begin{equation}\label{eq:bound}
+ J_b=q(C^{-1}P_0),\qquad
+ \dim_{\Fp}J_b=r-\dim_{\Fp}(P_0\cap C^{-1}P_0)\leq r.
+\end{equation}
+In the transverse choice $J_b=0$. With only the first two requirements of \eqref{eq:joint}, a root exists for \emph{every} $x\in X[p]$. For nonzero $x\in X_{\rm div}[p]$, every such root has image of exact order $p^b$ in $(X_{M_b})_{\rm nd}$.
+\end{theorem}
+
+The depth in this theorem is attained by varying $F_n$, not by claiming an infinite tower with a fixed tame ramified prime. The fixed object is $L$, hence $A$. The two-norm bound is on a simultaneous lifting subspace, not on the whole divisible subgroup of $X$. We prove the distinction in Section~\ref{sec:limit}.
+
+\section{Prime selection and the obstruction calculation}\label{sec:primes}
+We supply the prime construction, including the residual cohomological argument, rather than requiring the preceding research notes. The underlying methods are those of Mazur--Rubin and the tame obstruction calculation of Burungale--Tian \cite{mrrank,mrstability,bt}. Let $\Sigma$ be a finite set of places containing all infinite places, primes above $p$, bad reduction, a chosen good split test prime $v_*$, and any prescribed split places. Enlarge it so that $\Cl(\mathcal O_{K,\Sigma})=0$. Fix a basis $x_1,\ldots,x_s$ of $D$, represented by cocycles on $G_{K,\Sigma}$. We write $e:V\times V\to\mu_p$ for the Weil pairing in additive notation.
+
+\begin{lemma}[Independent residual evaluations at any torsion precision]\label{lem:ind}
+For $a\geq1$, let $K_a=K(E[p^a])$ and $C_a=K(\mu_{p^a})$. Let $K'$ be any finite Galois extension of $K$ containing $C_a$, abelian over $C_a$; we will take it to contain $p^a$-th roots of the $\Sigma$-units and the already chosen cyclic field $L$ when appropriate. Then $K_a\cap K'=C_a$. On $H=G_{K_aK'}$ the joint evaluation $h\mapsto(x_i(h))_i$ maps onto $V^s$.
+\end{lemma}
+\begin{proof}
+Full image gives $\Gal(K_a/C_a)=\operatorname{SL}_2(\mathbf Z/p^a\mathbf Z)$, which is perfect: the upper and lower elementary matrices generate it by row operations over the local ring, and each is a commutator with a diagonal matrix $\operatorname{diag}(t,t^{-1})$ with $t^2-1$ a unit. The latter exists for $p\geq5$. This proves the intersection assertion. Restriction on $H^1(K,V)$ to $G_{K_a}$ is injective by inflation--restriction, since the central element $-I$ acts as $-1$ on $V$. Explicitly, for a cocycle $f$ on the finite image and $z=-I$, $(z-1)f(g)=(g-1)f(z)$, so $f$ is a coboundary. The joint evaluation on $G_{K_a}$ is a submodule of $V^s$. A proper submodule is killed by a nonzero scalar linear combination of the coordinate maps to $V$ (the direct sum is semisimple, with simple $V$ and commuting algebra $\Fp$). That would contradict injectivity and independence. Thus the joint evaluation is onto. Its quotient by the evaluation on $H$ is a quotient of the abelian group $\Gal(K_aK'/K_a)$. An element acting by $-I$ on $E[p^a]$ and trivially on $K'$ acts by $-1$ on the evaluation quotient, but by the identity on this Galois group. Hence the quotient is zero, as required.
+\end{proof}
+
+\begin{lemma}[Prescribed scalar-prime forms]\label{lem:form}
+For every symmetric $\Fp$-bilinear form $B$ on $D$ there are infinitely many good primes $q\notin\Sigma$ with Frobenius $-I$ on $E[p^a]$, fixing the auxiliary field $K'$ of Lemma~\ref{lem:ind}, and carrying the corrected tame obstruction form $B$ defined below. We may impose $K'=C_a(\sqrt[p^a]{\mathcal O_{K,\Sigma}^\times})$ or its compositum with already chosen abelian fields.
+\end{lemma}
+\begin{proof}
+For each $i,j$ choose a continuous one-cochain $\beta_{ij}$ with $d\beta_{ij}=x_i\smile x_j$ on $G_{K,\Sigma}$, where $(x\smile y)(g,h)=e(x(g),\rho(g)y(h))$. The cup products vanish locally by Kummer orthogonality; Poitou--Tate makes their global classes zero because the dual locally trivial group in $H^1(G_{K,\Sigma},\mathbf Z/p\mathbf Z)$ is zero (its characters would be everywhere unramified and split at $\Sigma$, and the $\Sigma$-class group is zero). Extend $\beta$ bilinearly on the chosen cocycle representatives. For a Frobenius candidate $\gamma$ acting by $-I$ on $V$ and fixing the unit-root field, define
+\begin{equation}\label{eq:corrected}
+ B_\gamma(x,y)=\beta_{xy}(\gamma)
+ -e((\rho(\gamma)-I)^{-1}x(\gamma),y(\gamma)).
+\end{equation}
+Changing a cup primitive by a cocycle does not change this value: its class is represented by a $\Sigma$-unit by Kummer theory and the class-group condition, and coboundaries vanish on $\gamma$ in $\mu_p$. A change of representative by $du$ cancels against the correction in \eqref{eq:corrected}, by the cup differential and equivariance of $e$. Symmetry follows from $df=y\smile x-x\smile y$ for $f(g)=e(x(g),y(g))$. Indeed with $X=(\rho(\gamma)-I)^{-1}x(\gamma)$ and similarly $Y$, the antisymmetric difference is $e(\rho(\gamma)X,\rho(\gamma)Y)-e(X,Y)=0$ since $\gamma$ fixes $\mu_p$.
+
+For $g,h\in H$ as in Lemma~\ref{lem:ind}, the cocycles are homomorphisms and the coefficients $\mu_p$ are fixed. The cup differential gives
+\begin{equation}\label{eq:comm}
+ \beta_{ij}([g,h])=-e(x_i(g),x_j(h))+e(x_i(h),x_j(g)).
+\end{equation}
+To see this, compare the cochain values on $gh=[g,h]hg$ and $hg$ using $\beta(gh)=\beta(g)+\beta(h)-e(x(g),y(h))$. The cocycles vanish on the commutator. Right multiplication of a Frobenius candidate by it therefore adds \eqref{eq:comm} to the corrected form, without changing the torsion or auxiliary field actions. By joint surjectivity, choose $g,h$ supported on one coordinate to prescribe any change $-2e(v,w)$ to one diagonal entry, or on two distinct coordinates to prescribe a change to one symmetric off-diagonal pair. Products of these commutators add their evaluations. An initial candidate exists by the intersection assertion of Lemma~\ref{lem:ind} and $\det(-I)=1$. Thus every symmetric matrix is obtained. All the cochains and finite field actions factor through a finite Galois quotient, so Chebotarev gives the desired primes, with compatible Frobenius representatives. The argument is at residual precision for the forms even when $a$ is large.
+\end{proof}
+
+At a chosen prime $q$ fixing the unit roots and with $\#k_q\equiv1\pmod {p^a}$, take a surjective tame unit character $k_q^\times\to\mathbf Z/p^a\mathbf Z$ whose reduction modulo $p$ pairs with the unramified $\mu_p$-class of Frobenius value one with invariant $1/p$. Such a normalization follows from local reciprocity; the invariant of a cup with an unramified class only uses the inertia character. The $\Sigma$-ray class sequence
+\[
+ \mathcal O_{K,\Sigma}^\times\longrightarrow\prod_q k_q^\times
+ \longrightarrow\Cl_{\prod q}(\mathcal O_{K,\Sigma})\longrightarrow0
+\]
+allows these characters, summed if there are several primes, to define a global cyclic degree-$p^a$ character split at $\Sigma$, totally ramified at each chosen prime and unramified elsewhere. The last assertion uses the surjective inertia map and the class-group condition. For the scalar-prime form the normalization makes the local obstruction exactly \eqref{eq:corrected}, in units of $1/p$.
+
+Choose $L$ once by a scalar prime $q_L$ at precision $a=1$ with form $B_1(x,y)=\Tr_{\mathbf F_{p^s}/\Fp}(xy)$; this is nonsingular even if $s=1$. Write $\tau:G_K\to\Fp$ for its normalized character. Enlarge $\Sigma$ to include $q_L$ when choosing subsequent primes and include $L$ in $K'$ in Lemma~\ref{lem:ind}. The original cocycles and cup primitives may be inflated to the enlarged group. The subsequent fields split at $q_L$ and $L$ splits at their ramified primes.
+
+For the scalar choice take $q_F$ at precision $a=n$ with form $B_2(x,y)=\Tr(u^{-1}xy)$ and $u\notin\Fp$. By the field trace pairing, every nonzero $\Fp$-linear combination of $B_1,B_2$ is nonsingular. For the transverse choice take $s$ distinct primes $q_i$ with $\rho_{p^n}(\Frob_{q_i})=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and fixing $K'$. By right multiplication by an element of $H$ in Lemma~\ref{lem:ind}, prescribe the values of the residual cocycles to be zero except the $i$-th, where the value is the second standard vector. This is possible because the prescribed determinant is one. The unramified quotient $V/(\Frob-1)V$ is the second-coordinate line. Therefore the localization map on $D$ to the sum of the ordinary unramified lines at the $q_i$ is an isomorphism. Use the normalized unit characters at all the $q_i$ to obtain $F_n$. In either case the character of $F_n$ is denoted by $\eta_n$; its reduction at layer $b$ is $\eta_b$, and its reduction modulo $p$ is $\eta$. The fields $L,F_n$ are disjoint since all nontrivial subfields of $L$ ramify at $q_L$ and $F_n$ splits there. There are infinitely many choices of the last prime. All ramified residue characteristics can be chosen distinct from that of $v_*$ and prime to $\#E(k_{v_*})$.
+
+\section{Primitive factors and stability}\label{sec:primitive}
+For a cyclic degree-$p^a$ subfield $P/K$ of $M_n$, let $P^-$ be its degree-$p^{a-1}$ subfield. Its primitive factor is
+\[
+ B(P)=\ker(\Tr:\Res_{P/K}E\longrightarrow\Res_{P^-/K}E).
+\]
+This is also $\Res_{P^-/K} A(P/P^-)$. Its twisting lattice is isomorphic to $\mathbf Z[\zeta_{p^a}]$: the relative trace-zero ideal in the cyclic permutation lattice is generated by $\sigma^{p^{a-1}}-1$, with annihilating polynomial $\Phi_{p^a}(\sigma)$. Put $\lambda_a=\zeta_{p^a}-1$. The module $B(P)[\lambda_a]$ is $V$, and $B(P)[\lambda_a^2]$ is
+\begin{equation}\label{eq:dualnum}
+ V\otimes_{\Fp}\Fp[t]/t^2,\qquad
+ \rho(g)(1+t)^{\chi(g)},
+\end{equation}
+where $\chi$ is the reduction modulo $p$ of the cyclic defining character. Indeed $\Phi_{p^a}(1+t)$ has constant term $p$ and the ramification degree of $\Zp[\zeta_{p^a}]$ is $p^{a-1}(p-1)\geq4$. The isogeny torsion is the Tate lattice modulo the relevant power of $\lambda_a$. Inclusion from the first kernel into the second is multiplication by $t$, and the isogeny map from the second to the first is reduction modulo $t$. At split places the Kummer conditions are coefficientwise ordinary: an integral Smith normal form for multiplication by $\lambda_a$ or $\lambda_a^2$ on the split twisting lattice has respectively one or two elementary divisors $p$, all others one. Changing integral bases does not change the corresponding direct sum of ordinary local Kummer subgroups. At unramified good places away from $p$ the Kummer conditions are unramified (good reduction and finite-field Lang's theorem).
+
+At a scalar ramified prime, $H^1(K_q,V)=0$: both $H^0(K_q,V)$ and $H^0(K_q,V^*(1))$ vanish by $-I$ and the Weil pairing, and local Euler characteristic at a prime away from $p$ is zero. Consequently the first isogeny Selmer condition is ordinary there. In the transverse choice, if a cyclic character has nontrivial $F_n$ component and is not the character of $L$ alone, then its $F_n$ coefficient is a unit at its own conductor. For conductors $p^a$ with $a\geq2$ this follows because the $L$ component has order at most $p$; for conductor $p$ it follows directly. Thus at every transverse prime that cyclic subfield is totally ramified. The local primary points of $B(P)$ at such a prime are exactly $E(k_q)[p]$, of order $p$. In fact total ramification preserves residue torsion, and the relative trace on it is multiplication by $p$. Over the maximal unramified local field the primary points are $E[p]$ and are killed by $\lambda_a$. The remaining formal and prime-to-$p$ part has invertible $\lambda_a$ (a power of $\lambda_a$ is $p$ times a unit). Hence the $\lambda_a$-Kummer line is transverse to the ordinary unramified line: an unramified class of a primary point would make that point $\lambda_a$-divisible over the maximal unramified field, which is impossible unless it is zero. Both lines have dimension one. Pairing a global class of this twisted Selmer group with $D$ and using global reciprocity and independent ordinary evaluations at the transverse primes forces each such local class to be orthogonal to the ordinary line, hence to be in that line, and so to be zero. It then lies in $D$ and has all evaluations zero. Thus the entire twisted first Selmer group is zero.
+
+For any cyclic factor with only scalar ramification, the first isogeny Selmer group is $D$. We show that its map from second isogeny descent is zero whenever the weighted obstruction form is nonsingular. If $x\in D$ lifts in \eqref{eq:dualnum}, write the lift as $x+t x'$; then $dx'=-\chi\smile x$. For $y\in D$ and the cup primitive $\beta_{xy}$ the cochain
+\[
+ x'\smile y-\chi\smile\beta_{xy}
+\]
+is closed. At split places in the original $\Sigma$ its invariant is zero by coefficientwise local Kummer orthogonality; at other good unramified places it is zero by unramified degree-two cohomology. At a ramified scalar prime the ordinary cocycles are local coboundaries. Write $x=dX$ with $X=(\rho(\Frob)-I)^{-1}x(\Frob)$. The cochain $x'-\chi\smile X$ is a local cocycle, whose cup with the coboundary $y$ contributes zero. The local invariant is thus that of $-\chi\smile(\beta_{xy}-X\smile y)$, whose second factor is an unramified cocycle with Frobenius value \eqref{eq:corrected}. By the tame normalization and global reciprocity, every liftable $x$ is in the radical of the weighted sum of the scalar-prime forms.
+
+For $L$ alone the form is $B_1$. In the scalar choice the form for a primitive character of conductor $p^a$ is $v_1 B_1+v_2 B_2$, with $v_i$ the residual values of the character on the inertia generators at the two scalar primes. It is nonsingular: for $a=1$ the coefficients are not both zero, and for $a\geq2$ the second is nonzero. This covers partial ramification at the $L$ prime, since its residual coefficient is then zero. For the transverse choice, all factors except $L$ alone have zero first Selmer group as just proved. We conclude in all cases that
+\begin{equation}\label{eq:primitives}
+ \begin{gathered}
+ \rk B(P)(K)=0,\\
+ \Sha(B(P)/K)[p^\infty]=
+ \begin{cases}
+   \Fp^s\text{ killed by }\lambda_a,&\text{scalar choice, or }P=L,\\
+   0,&\text{otherwise.}
+ \end{cases}
+ \end{gathered}
+\end{equation}
+Indeed every Kummer class of a rational point lifts to second descent, so the vanishing of the image of second descent (or of first descent itself) makes the rational point group $\lambda_a$-divisible. Finite generation and the cyclotomic relation give rank zero and no primary torsion. Now the first and second descent groups identify with the corresponding isogeny-torsion subgroups of Sha; zero image from second descent implies no higher $\lambda_a$-power torsion. As $p$ is a unit times a power of $\lambda_a$, this proves \eqref{eq:primitives}. This argument assumes no finiteness for $X$.
+
+The rational permutation representation of $\Gal(M_n/K)$ decomposes as the trivial representation and its primitive rational character factors. Tensoring its integral lattices with powers of $E$ gives an isogeny from $E\times\prod_P B(P)$ to $\Res_{M_n/K}E$. All the necessary lattice maps have $p$-power cokernels: after inverting $p$ the group algebra of this finite abelian $p$-group is the product of its cyclotomic algebras, by evaluation of characters and the inverse character formula with denominator the group order. The same decompositions apply to all subfields. By \eqref{eq:primitives}, the rank is $r$ over every subfield, and the primary Sha corank is $d$ (an isogeny preserves the divisible primary corank by comparison with a multiplication-by-integer map). No subfield of this Galois $p$-extension acquires $p$-torsion: $G_{M_n}$ is normal of $p$-power index, and its fixed subspace of $V$ would be $G_K$-stable; if nonzero it would be all of $V$, contradicting the non-$p$-group residual image.
+
+For completeness, torsion of the residue characteristics at the ramified primes is excluded by reduction at the fixed split test place $v_*$. Any torsion prime to the two residue characteristics of $q_L$ and one ramified prime of $F_n$ is unramified there by good reduction; the two inertia groups generate the full Galois group, so this torsion is fixed by it. Hence all torsion is unchanged. Equal ranks make the action on $E(M_n)\otimes\mathbf Q$ trivial. The differences $gP-P$ for any $P\in E(M_n)$ are then in the common torsion subgroup and form a homomorphism of a $p$-group to a group with no $p$-torsion. They vanish. Thus $E(M_n)=E(K)$ and the same is true in every subfield. Restriction on the primary Sha from any such subfield to a larger one is injective by inflation--restriction, because the kernel is contained in $H^1(G,E(K))=\operatorname{Hom}(G,E(K))=0$ for the relevant $p$-group $G$. Restriction is an isomorphism between their maximal divisible subgroups: the image of an injective map of divisible primary groups of the same finite corank is all of the target divisible subgroup, since it splits and the remaining divisible corank is zero. These arguments also show $A(F_b)=0$.
+
+\section{Cyclic control at the residual level}\label{sec:control}
+We need the following assertions for every cyclic subfield $P/K$ of $M_n$ and every last degree-$p$ step $P/P^-$:
+\begin{equation}\label{eq:cyc}
+ D_P=\res D,\quad X_P[p]=\res X[p],\quad
+ N_{\Gal(P/P^-)}=[p]\quad\text{on }X_P.
+\end{equation}
+The assertion about the norm operator is integral, not merely its rational character decomposition. We verify the scalar and transverse cases separately.
+
+For $P/P^-$ cyclic of degree $p$, the relative trace-zero variety $C=A(P/P^-)$ has primary Sha identified, by Shapiro, with that of $B(P)$ in \eqref{eq:primitives}. Its rational points vanish. If $R=\Res_{P/P^-}E$, let $j:C\to R$ be the inclusion and $v:R\to C$ be the cyclic generator minus the identity with codomain restricted to $C$. Then $jv=\sigma-1$ and $vj=\sigma-1$ on $C$. The latter kills its primary Sha by \eqref{eq:primitives}, since it is a cyclotomic multiple of $\lambda_a$ on the primitive factor (indeed the relative generator is $\sigma^{p^{a-1}}$). It follows that $(\sigma-1)^2=0$ and $p(\sigma-1)=0$ on $X_P$, so $N_{\Gal(P/P^-)}=p+\binom p2(\sigma-1)=p$ since $p$ is odd. In the zero-Sha case the action is already trivial. This proves the last part of \eqref{eq:cyc}.
+
+In a scalar-only step, all local point norms are onto. At ramified scalar primes the residual Frobenius in the smaller completion is still $-I$ (residue degrees are odd $p$-powers), so multiplication by $p$ is an automorphism on the local point group away from $p$; the norm contains its image. At good unramified places the finite-field norm on an elliptic curve is surjective, and multiplication by $p$ is an automorphism on the formal group. For the finite-field assertion, if $f$ is the smaller Frobenius, choose $Z$ with $(1+f+\cdots+f^{p-1})Z=Q$; this polynomial is an isogeny by the Weil bounds, and $fQ=Q$ implies $f^pZ=Z$. Split places and products of completions cause no problem. The global trace sequence now gives an exact sequence
+\begin{equation}\label{eq:trace}
+ 0\longrightarrow E(P^-)/pE(P^-)
+ \longrightarrow\Sha(C/P^-)[p^\infty]
+ \longrightarrow\ker(\cor_{P/P^-}:X_P\to X_{P^-})\longrightarrow0.
+\end{equation}
+To justify the last surjectivity, lift a class in the kernel in global $H^1$ using the geometric trace sequence. Local point norm surjectivity implies injectivity of the map on local $H^1(C)$, so the lift is locally trivial. Taking the primary component preserves it. The first term is the global point norm cokernel since the point groups are equal. Now $\res\cor=p$ and restriction is injective, so the kernel in \eqref{eq:trace} is precisely $X_P[p]$. Its order is $p^{s-r}$, hence equals the order of $X[p]$; restriction gives equality and the Kummer sequence gives the residual Selmer assertion (restriction on finite coefficients is injective since $E(P)[p]=0$). This works at every scalar-only cyclic step.
+
+For a mixed cyclic quotient in the transverse choice, $\Sha(C/P^-)[p^\infty]=0$ and $C(P^-)=0$. The map $v$ is then zero also on the full primary Selmer group by functoriality and the Kummer sequence. Hence $\sigma-1$ acts as zero on that group over $P$, including its $p$-torsion identified with $D_P$ by $E(P)[p]=0$. Inflation--restriction identifies $D_P$ with the finite Selmer group over $P^-$ with the relaxed local conditions given by restriction to $P$. At each transverse prime the local norm quotient of $E(P^-_w)$ is $E(k_q)/pE(k_q)$, of order $p$, and at every other place it is zero by the scalar, unramified or split norm arguments above. Total ramification holds at every layer in this mixed cyclic tower, so there is exactly one place above each chosen transverse prime, with unchanged residue field. Local Tate duality identifies the relaxed quotient of the local Kummer condition with the dual of that local point norm quotient. By induction $D_{P^-}=\res D$, and its evaluations on these ordinary local lines are still an isomorphism: restriction of an unramified cocycle through a totally ramified extension keeps its residue Frobenius class. Poitou--Tate comparison for the ordinary self-dual finite Selmer condition and the relaxed one says that the relaxed global quotient injects into the annihilator of the image of $D_{P^-}$ in the local point norm quotients (the duals of the relaxed local quotients). That annihilator is zero. Consequently $D_P=\res D_{P^-}$, and the Kummer sequence and injectivity on $X$ give $X_P[p]=\res X[p]$. Starting at $K$ proves \eqref{eq:cyc} at every such layer. The remaining $L$-only field uses the scalar argument. This proof does not infer residual stability from rank stability alone.
+
+\section{Exact size of the fixed auxiliary group}\label{sec:size}
+Let $j_b:S_b\to X_{M_b}$ denote the map induced by $A_{F_b}\hookrightarrow\Res_{M_b/F_b}E$ and Shapiro. The relative extension $M_b/F_b$ has ramification only at the scalar prime of $L$ (split in $F_b$). At the ramified primes of $F_b$ it is split. Hence its local point norms are onto, in both constructions. The same proof as \eqref{eq:trace} gives
+\begin{equation}\label{eq:jb}
+ 0\longrightarrow E(K)/pE(K)\longrightarrow S_b
+ \xrightarrow{j_b}\ker(\cor_{M_b/F_b}:X_{M_b}\to X_{F_b})\longrightarrow0.
+\end{equation}
+The diagonal identification $A[\lambda]=E[p]$ and the local conditions in Section~\ref{sec:primitive} give
+\begin{equation}\label{eq:lambda}
+ S_b[\lambda]=D_{F_b}=\res_{F_b/K}T\simeq\Fp^s.
+\end{equation}
+Here the first equality denotes the descent identification, valid because $A(F_b)=0$; at ramified scalar primes the finite-coefficient local group is zero, and at other places $A$ is split or good unramified with ordinary first Kummer condition. Equality with restriction uses \eqref{eq:cyc}. On this subgroup $j_b$ is restriction of the Kummer quotient to $M_b$. Thus $j_b(S_b[\lambda])=\res_{M_b/K}X[p]$, and the kernel of $j_b$ is contained in $S_b[\lambda]$: it has size $p^r$ by \eqref{eq:jb}, and the displayed first isogeny map already has kernel $P_0$ of that size. In particular,
+\begin{equation}\label{eq:preimage}
+ j_b^{-1}(\res_{M_b/K}X[p])=S_b[\lambda].
+\end{equation}
+
+We compute the order of $S_b$ independently of its possible elementary divisors. The variety $\Res_{F_b/K}A$ is the relative trace kernel from $\Res_{M_b/K}E$ to $\Res_{F_b/K}E$. Its rational character lattice consists of precisely those characters of $G=\Gal(M_b/K)=C_{p^b}\times C_p$ that are nontrivial on $\Gal(M_b/F_b)$. The number of rational primitive factors is
+\begin{equation}\label{eq:count}
+ \ell_b=1+b(p-1).
+\end{equation}
+Indeed with trivial $F_b$ component there is the one $L$ factor; for $F_b$ component of order $p^a$, $1\leq a\leq b$, there are $\varphi(p^a)(p-1)$ individual characters, each rational orbit of size $\varphi(p^a)$, giving $p-1$ factors. As before, after inverting $p$ the lattice splitting is integral over $\mathbf Z[1/p]$ by the abelian group algebra decomposition. Clearing $p$-power denominators gives a $p$-power isogeny $\phi$ from their product $B$ to $C=\Res_{F_b/K}A$. Both have rank zero and finite primary Sha, by \eqref{eq:primitives} and isogeny; the duals have the same properties. They and their duals have no rational $p$-torsion since they split as products of $E$ over $M_b$.
+
+For such an isogeny the finite arithmetic duality formula is
+\begin{equation}\label{eq:isog}
+ \frac{\#\Sha(C/K)[p^\infty]}{\#\Sha(B/K)[p^\infty]}
+ =\prod_v\frac{\#\ker(\phi:B(K_v)\to C(K_v))}
+ {\#\operatorname{coker}(\phi:B(K_v)\to C(K_v))}.
+\end{equation}
+In detail, the ratio of the two dual isogeny Selmer orders from Poitou--Tate is the product of the local cokernel/ker ratios, with rational torsion factors one. Rank zero and the absence of rational $p$-torsion make these Selmer groups equal the respective Sha isogeny kernels. Their ratio equals the ratio of the source to the target primary Sha orders by the perfect Cassels--Tate pairings; invert to obtain \eqref{eq:isog}. This is the finite-primary rank-zero case of the usual isogeny comparison \cite{milne,ddquot}. It is being used only after finiteness of the auxiliary primary groups has been established, not for the original curve with unknown $d$.
+
+We check every local ratio. At good unramified places away from $p$, the twisted varieties have good reduction; on their formal groups a $p$-power isogeny is invertible, and their isogenous reductions have equal finite-field point counts, so the ratio is one. At split places the lattice map is an integer matrix with determinant $\pm p^h$. At finite places away from $p$ its kernel/cokernel ratio is one on the compact point groups, by Smith normal form. At $v\mid p$ the cokernel/ker ratio is $p^{h[K_v:\mathbf Q_p]}$ (the local analytic dimension of $E(K_v)$ over $\mathbf Q_p$ is $[K_v:\mathbf Q_p]$). At real or complex places the kernel/cokernel ratio is $p^h$ or $p^{2h}$, respectively, since odd multiplication is surjective and its kernel has those sizes on the connected Lie groups. These products cancel because the two sums of local degrees equal $[K:\mathbf Q]$. At scalar ramification places all local primary torsion is zero on both varieties, since they split over a local $p$-extension in which $E[p]$ has no fixed vector. Away from $p$ this implies multiplication by $p$ on the compact local point group is invertible (use the open pro-residue-characteristic subgroup). Thus the local $p$-power isogeny ratio is one.
+
+In the transverse choice there are also the $s$ primes $q_i$. Put $p^{\nu_i}=\#E(K_{q_i})[p^\infty]$. The $L$ factor is split there, and $F_b$ is totally ramified. Therefore
+\[
+ \#C(K_{q_i})[p^\infty]=p^{(p-1)\nu_i}.
+\]
+The $L$ factor of $B$ has the same local primary point count. Each other factor of $B$ has full ramification in its cyclic field and, as checked in Section~\ref{sec:primitive}, primary local point group of order $p$. Thus $\#B(K_{q_i})[p^\infty]=p^{(p-1)\nu_i+b(p-1)}$. For any $p$-power isogeny at such a place the kernel/cokernel ratio is the ratio of source to target primary point counts, using the invertible complementary part of the compact local groups. The extra factor is exactly $p^{b(p-1)}$ per transverse prime, including all the partial degree cases: the mixed factors have full ramification at these primes at their own conductor, not a partially ramified transverse action. This is the compensating local term.
+
+In the scalar choice the product $B$ has primary order $p^{s\ell_b}$ and all local factors multiply to one. In the transverse choice only the $L$ factor contributes, of order $p^s$, but the $s$ transverse local ratios multiply to $p^{sb(p-1)}$. In both cases Shapiro and \eqref{eq:isog} give
+\begin{equation}\label{eq:size}
+ \# S_b=p^{s(1+b(p-1))}.
+\end{equation}
+This size calculation uses no divisible-corank correction: both varieties in the isogeny have rank zero and finite primary Sha. The original $X$ is not one of the two isogeny factors in \eqref{eq:isog}.
+
+\section{The exponent bound from a mixed bicyclic layer}\label{sec:induction}
+Counting orders is not enough to prove \eqref{eq:module}. We now prove the essential integral upper bound
+\begin{equation}\label{eq:depth}
+ p^b j_b(S_b)\subseteq\res_{M_b/K}X[p],\qquad p^b S_b\subseteq S_b[\lambda].
+\end{equation}
+For $b=0$ this follows from \eqref{eq:primitives} and the diagonal first isogeny map. Suppose $b\geq1$. Inside $\Gal(M_b/K)$ take the subgroup $G'=\Gal(M_b/F_{b-1})\simeq C_p^2$. Write $H_1=\Gal(M_b/F_b)$ (the $L$ direction) and $H_0=\Gal(M_b/M_{b-1})$ (the last $F_b$ layer). For any subgroup $H$ put $N_H=\sum_{h\in H}h$. The elementary group-ring identity is
+\begin{equation}\label{eq:lines}
+ \sum_{\substack{H\leq G'\\ |H|=p}}N_H=N_{G'}+p\cdot1.
+\end{equation}
+Every nonidentity element is in one line and the identity is in $p+1$ lines, proving it integrally.
+
+Let $y=j_b(z)$ with $z\in S_b$. Then $N_{H_1}y=0$ by \eqref{eq:jb}, and $N_{G'}y=0$. For a line $H$ other than $H_0,H_1$, its fixed field $P=M_b^H$ is cyclic of degree $p^b$ over $K$: a generator of $H$ has nonzero last-$F_b$ and $L$ components, and quotienting identifies the $L$ generator with a power of the $F_b$ generator. The image of $H_1$ in $\Gal(P/K)$ is its order-$p$ subgroup, corresponding to the last cyclic step. Set $y_H=\cor_{M_b/P}y$. Since $N_{H_1}N_H=N_{G'}$, equivariance of restriction and \eqref{eq:cyc} give
+\[
+ 0=N_{H_1}N_H y=\res_{M_b/P}(p y_H).
+\]
+Restriction on primary Sha is injective, so $y_H\in X_P[p]=\res_{P/K}X[p]$. Thus $N_H y\in\res_{M_b/K}X[p]$. For the line $H_0$ there is instead the exact compatibility
+\[
+ N_{H_0}j_b(z)=\res_{M_b/M_{b-1}}
+ j_{b-1}(\cor_{F_b/F_{b-1}}z).
+\]
+This is functoriality for $A\hookrightarrow\Res_{L/K}E$ and Shapiro in the disjoint square; there is no additional degree multiplier. By \eqref{eq:lines}, $py$ is this term plus a sum of terms in $\res X[p]$. Multiplying by $p^{b-1}$ and using the induction hypothesis on the first term proves the first inclusion in \eqref{eq:depth}. For $b=1$ that first term is already in the desired subgroup; for $b>1$ the other terms are killed. The second inclusion now follows from \eqref{eq:preimage}.
+
+Because $p$ is a unit times $\lambda^{p-1}$, \eqref{eq:depth} says $\lambda^{\ell_b}S_b=0$. The finite $\mathcal O$-module $S_b$ has exactly $s$ cyclic elementary divisors by \eqref{eq:lambda}, and total length $s\ell_b$ by \eqref{eq:size}. Each length is at most $\ell_b$. Therefore every length is exactly $\ell_b$, which proves \eqref{eq:module}. This argument uses norm maps in the stated directions simultaneously, and works at every depth $b$ of the selected tower. It does not presume that the finite primary groups of different primitive factors form an integral direct sum under an isogeny.
+
+\section{A labelled derivative and the exact corestriction}\label{sec:derivative}
+To obtain a bound on simultaneous norm-zero roots, we need more than the order or exponent just proved. Fix $b\geq1$ and let $\sigma$ generate $\Gal(F_b/K)$ with $\eta_b(\sigma)=1$. Its action on $S_b$ is $\mathcal O$-linear, since the $L$-endomorphism action of $A$ is defined over $K$. It fixes $S_b[\lambda]=\res T$. Because $S_b$ is a direct sum of identical $\mathcal O/\lambda^{\ell_b}$ modules, this implies that its matrix difference from the identity is divisible by $\lambda$. Write
+\begin{equation}\label{eq:derivative}
+ \sigma-1=\lambda R_b,\qquad \overline R_b\in\operatorname{End}_{\Fp}(T).
+\end{equation}
+The reduction $\overline R_b$ is independent of the choice of the lift of the matrix and is characterized as follows: for $x\in T=D$ choose a class in $S_b[\lambda^2]$ with $\lambda$-image $\res x$; its $(\sigma-1)$-image is $\res w$ with $w=\overline R_b x$. This follows directly from \eqref{eq:derivative}; changing the lift by $S_b[\lambda]$ does not change $w$.
+
+\begin{lemma}[Two-character cohomological descent]\label{lem:desc}
+In the scalar choice $\overline R_b$ is multiplication by $u$ on $D=\mathbf F_{p^s}$. In the transverse choice $\overline R_b=0$.
+\end{lemma}
+\begin{proof}
+Use the finite coefficient module $A[\lambda^2]$ of \eqref{eq:dualnum} with the $L$-character $\tau$. Identify the isogeny maps on $A[\lambda]$ by the same diagonal convention throughout; a common change of sign in the coefficient basis has no effect. Let $H=G_{F_b}$ and let the chosen lift be represented by a cocycle $x|_H+t x'$ over $F_b$. It exists with all the local Kummer conditions by $A(F_b)=0$ and \eqref{eq:module}. The $(\sigma-1)$-image is the cocycle class $t w|_H$ in this module, where $w$ is the base Selmer class described above. This is an assertion in finite-coefficient cohomology, not only after passing to Sha: at both isogeny precisions the point Kummer group of $A(F_b)$ is zero.
+
+Define a three-component $G_K$-module with underlying space $V^3$ by
+\[
+ g\cdot(a,c,z)=(\rho(g)a,\rho(g)c,\rho(g)(z+\tau(g)a-\eta(g)c)).
+\]
+It is a representation by the additivity of the two residual characters. On $H$ it is the direct sum of the $L$-deformation module and an ordinary copy of $V$. The class $(x|_H,w|_H,x')$ is invariant under $G_K/H$: a representative of $\sigma$ may be chosen with $\tau=0$ and $\eta=1$ by disjointness, and its extra action on the last component subtracts precisely the class $w|_H$ from the change in the lift. There are no $H$-invariants in the three-component module, since its successive constituents are $V$ and $E(F_b)[p]=0$. Inflation--restriction therefore lifts the invariant class to a global cocycle $(x,w,z)$, after adjusting coboundaries in the first two coordinates using injectivity of their restriction. With the chosen first two representatives, the remaining difference on $H$ is a coboundary in the last coordinate and may likewise be adjusted. Thus
+\begin{equation}\label{eq:three}
+ dz=-\tau\smile x+\eta\smile w,
+\end{equation}
+with $z|_H=x'$. At places split in both fields in the original $\Sigma$, $z$ has the ordinary Kummer condition; away from the ramification and $\Sigma$ it is unramified. The latter follows since inertia lies in $H$ at such primes and the finite Kummer cocycle there is unramified. This provides actual compatible local conditions on the descended cochain.
+
+In the scalar choice, for any $y\in D$ form the global closed cochain
+\[
+ z\smile y-\tau\smile\beta_{xy}+\eta\smile\beta_{wy}.
+\]
+At the split and good unramified places its invariants vanish as in Section~\ref{sec:primitive}. At $q_L$, $\eta=0$ locally; subtract $\tau\smile X$ from $z$, where $x=dX$, and compute the invariant as $-B_1(x,y)/p$. At $q_F$, $\tau=0$ locally; now $w=dW$ and adding $\eta\smile W$ to $z$ makes a local cocycle, giving invariant $B_2(w,y)/p$. In both computations the cup with the local coboundary $y$ contributes zero, so the corrected cochain values are exactly those of \eqref{eq:corrected}. Global reciprocity yields $B_1(x,y)=B_2(w,y)$ for every $y$. By the trace forms and their nonsingularity, $w=ux$. This computation does not require a global primitive of $\tau\smile x$ separately; the invariant three-component module proves precisely the descent needed.
+
+In the transverse choice, at every $q_i$ the character $\tau$ is zero locally and $w$ is an ordinary unramified cocycle. Let $h$ be a tame inertia element with $\eta(h)=1$ and $g$ an arithmetic Frobenius; on $V$ its action is $J$. Both $w$ and $x$ vanish on inertia. On inertia $z$ is a homomorphism and kills wild inertia, since its values are a $p$-group and the residue characteristic is different from $p$. The tame relation is $gh=h^{\#k_{q_i}}g$ modulo wild inertia. Since $\#k_{q_i}\equiv1\pmod p$, the last coordinate of the cocycle identity in the three-component module gives
+\[
+ z(g)+Jz(h)=z(h)+z(g)-w(g),\qquad (J-I)z(h)=-w(g).
+\]
+Thus the unramified cohomology class of $w$ is zero at every transverse prime. The localization map on $D$ was made an isomorphism to these lines, so $w=0$. This shows exactly how the transverse local conditions change the derivative, in contrast to the scalar comparison. The proof is at finite precision and works for every $b$, since the reduction of the character is unchanged in the tower.
+\end{proof}
+
+The group norm on $S_b$ can now be evaluated in the actual integral module. The identity
+\[
+ N_{\Gal(F_b/K)}=\sum_{k=0}^{p^b-1}\binom{p^b}{k+1}(\sigma-1)^k
+\]
+holds in the group ring. For $1\leq j\leq p^b$, $v_p\binom{p^b}{j}=b-v_p(j)$: use $\binom{p^b}{j}=(p^b/j)\binom{p^b-1}{j-1}$ and the fact that the latter binomial is prime to $p$ by the base-$p$ expansion or reduction of $(1+X)^{p^b-1}$ modulo $p$. With \eqref{eq:derivative}, the $\lambda$-valuation of each term is at least
+\[
+ b(p-1)+(j-1)-(p-1)v_p(j),\qquad j=k+1.
+\]
+The last two terms sum to zero only for $j=1,p$ and are positive otherwise. Since $\lambda^{\ell_b}S_b=0$, only $k=0,p-1$ remain. The cyclotomic polynomial gives $\lambda^{p-1}/p\equiv-1\pmod\lambda$, while $\binom{p^b}{p}/p^{b-1}\equiv1\pmod p$. Thus on $S_b$ the group norm is
+\begin{equation}\label{eq:actualnorm}
+ N_{\Gal(F_b/K)}z=p^b z-\overline R_b^{\,p-1}(p^b z).
+\end{equation}
+On the right the residual operator acts on $S_b[\lambda]=\res T$. By restriction--corestriction this group norm equals $\res\cor$. Restriction on $T$ is injective (also clear from \eqref{eq:lambda}). Lemma~\ref{lem:desc} now proves \eqref{eq:core}, with the indicated $C=1$ or multiplication by $1-u^{p-1}$. This scalar is nonzero because the roots of $X^{p-1}-1$ in the finite field are exactly $\Fp^\times$. In particular the corestriction is surjective, as is also required by perfect finite Cassels--Tate duality and injectivity of restriction on the dual trace kernel. The norm calculation depends on the labelled action on the second isogeny layer, not merely on the isomorphism type or order of the auxiliary group.
+
+\section{Simultaneous roots and the role of divisibility}\label{sec:limit}
+We finish the proof of Theorem~\ref{thm:main} and examine its use for the finiteness conjecture. Let $x\in X[p]$. For any $t\in T=D$ with $q(t)=x$, choose $z\in S_b$ with $p^b z=\res t$, possible by \eqref{eq:module}. Put $y=j_b(z)$. Then $p^b y=\res x$ and $\cor_{M_b/F_b}y=0$. Moreover the other norm is exactly
+\begin{equation}\label{eq:othernorm}
+ \cor_{M_b/L}y=j_0(\cor_{F_b/K}z)=\res_{L/K}q(Ct),
+\end{equation}
+by the base-change square for restriction of scalars and \eqref{eq:core}. Conversely any $y$ with the first two requirements of \eqref{eq:joint} has a preimage $z\in S_b$ by \eqref{eq:jb}. The element $t=\res^{-1}(p^b z)$ then satisfies $q(t)=x$ by injectivity of restriction on $X$, and \eqref{eq:othernorm} holds. Thus the additional norm is zero exactly when $Ct\in P_0$. This proves the exact subspace \eqref{eq:bound}, including its dimension formula. It uses only the actual rank $r=\dim P_0$ and never replaces it by a Selmer corank. In the transverse case, $C=1$, so no nonzero class of $X[p]$ can have a root satisfying both norm requirements.
+
+If $x\in X_{\rm div}[p]$ is nonzero, then $p^b y\in (X_{M_b})_{\rm div}$. On that divisible subgroup corestriction to $F_b$ corresponds to multiplication by $p$, since all restriction maps identify the divisible subgroups. If the image of $y$ in the finite quotient had order at most $p^{b-1}$, then $p^{b-1}y$ would lie in the divisible subgroup and have zero corestriction. It would be killed by $p$, contradicting $p^b y=\res x\ne0$. Its order is therefore exactly $p^b$. This proves the last assertion of the theorem. It also shows, for $k$ independent classes in $X_{\rm div}[p]$, that the corresponding root images generate a subgroup $(\mathbf Z/p^b\mathbf Z)^k$ of the finite quotient: any relation with coefficients of minimum valuation $t<b$ would give a divisible element of zero norm, killed by $p$; multiplying the relation by $p^{b-t}$ contradicts independence of the $p^b$-multiples. There is no claim that the unknown $d$ such classes exist or vanish.
+
+\begin{corollary}[Exact relative norm kernels]\label{cor:kern}
+Let $f=\dim_{\Fp}X_{\rm nd}[p]$, so $s=r+d+f$. For both constructions and $b\geq1$,
+\begin{align*}
+ \ker(\cor:X_{M_b}\to X_{F_b})
+ &\simeq(\mathbf Z/p^{b+1}\mathbf Z)^{d+f}
+ \oplus(\mathbf Z/p^b\mathbf Z)^{(p-2)s+r},\\
+ \ker(\overline{\cor}:(X_{M_b})_{\rm nd}\to(X_{F_b})_{\rm nd})
+ &\simeq(\mathbf Z/p^{b+1}\mathbf Z)^f
+ \oplus(\mathbf Z/p^b\mathbf Z)^{(p-1)s-f}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+As an abelian group $\mathcal O/\lambda^{1+b(p-1)}$ is $\mathbf Z/p^{b+1}\mathbf Z\oplus(\mathbf Z/p^b\mathbf Z)^{p-2}$, by taking Smith normal form of multiplication by $p^b\lambda$ on the free $\Zp$-lattice $\mathcal O$. The kernel of $j_b$ in \eqref{eq:jb} is a dimension-$r$ subspace of $S_b[\lambda]=p^bS_b$, the top torsion of the long cyclic factors. Any such subspace can be moved to a coordinate subspace by an automorphism of these long factors, since reduction of $\operatorname{GL}_s(\mathbf Z/p^{b+1}\mathbf Z)$ onto $\operatorname{GL}_s(\Fp)$ is surjective. Quotienting shortens exactly $r$ long factors by one. This proves the first formula. Its intersection with the divisible group of $X_{M_b}$ is $\res X_{\rm div}[p]$, dimension $d$, contained in its $p^b$-multiple group $\res X[p]$ by \eqref{eq:module}. Corestriction on the divisible subgroup is surjective onto the divisible subgroup downstairs. Consequently the kernel of the induced map on finite quotients is exactly the first kernel modulo this intersection: any element whose norm is divisible can be adjusted by a divisible element to have zero norm. Shortening $d$ more long factors gives the second formula.
+\end{proof}
+
+\paragraph{What fails in a proposed bound on the original divisible group.} In a rank- and divisible-corank-stable compositum, every ordinary compatible root coming by restriction from $X_{\rm div}$ has relative corestriction equal to the relative degree times that root. In the present construction, a base $p^b$-th root of $x\ne0$ of order $p^{b+1}$ cannot satisfy the two zero norms after restriction. Producing an individual zero-norm root requires the nondivisible upstairs group, and is possible here to arbitrary depth even for a fixed $A$. Equation \eqref{eq:othernorm} then gives the precise additional obstruction to the other norm. A proof that every element of $X_{\rm div}[p]$ has a simultaneous root would imply $d\leq r$ from \eqref{eq:bound}, or $d=0$ in the transverse choice; no such implication is justified by base divisibility. In fact the transverse choice permits no simultaneous root of any nonzero element of $X[p]$, while all of its individual root constructions are genuine locally trivial torsors. If a nonzero divisible class exists, the simultaneous-lift inference fails for it. This is not a counterexample to the finiteness conjecture. It identifies why the proposed inference would be circular. Nor does the finite-quotient norm kernel in Corollary~\ref{cor:kern} distinguish $r$ from $d$, since its invariant factors contain their sum. No normalized product formula or analytic lower bound is used to infer individual factors.
+
+\paragraph{Comparison of two further independent choices.} The obstruction is also consistent with a third compositum. Suppose $F_n^{(1)}$ and $F_n^{(2)}$ are disjoint over $K$ and from $L$, obtained using separate ramified primes, and $y_i$ are $p^n$-th roots of the same $x$ with zero norm to $F_n^{(i)}$. In their common compositum over $L$, the difference of their restrictions is killed by $p^n$. Its norms back to the two fields $LF_n^{(i)}$ are the differences between restriction of the other root's norm to $L$ and restriction of $x$ (with the sign depending on the order of subtraction), by the disjoint-square restriction/corestriction formula. If the second choice is transverse, its norm to $L$ is exactly $\res x$ by \eqref{eq:othernorm}. Thus the difference has zero norm in the direction of that transverse extension; the local norm obstruction there is respected rather than contradicted. No assumption about the corank over the third compositum is needed for these identities.
+
+\section{A different obstruction: capitulation and rank growth}
+We record a separate necessary estimate for a splitting-field route, which uses the orders of compatible divisible classes rather than finite pairings. It does not assert existence of the required cyclic splitting fields. The standard capitulation injection is a form of inflation--restriction; see also Gonz\'alez--Avil\'es \cite{ga}.
+
+\begin{proposition}\label{prop:cap}
+Let $P/K$ be cyclic of degree $p^a$, with $E(P)[p]=0$. If a subgroup $(\mathbf Z/p^n\mathbf Z)^k$ of $X$ is killed by restriction to $P$, then $n\leq a$ and
+\[
+ \rk E(P)-\rk E(K)\geq k(p^n-1).
+\]
+In particular a cyclic splitting field for all of $X_{\rm div}[p^n]$, if one exists, must have at least this rank growth with $k=d$.
+\end{proposition}
+\begin{proof}
+The kernel of restriction on $H^1(K,E)$ injects into (in fact is the image by inflation of) $H^1(G,E(P))$, $G=\Gal(P/K)$. Its primary part is the cohomology of the free $\Zp$-lattice $M=E(P)\otimes\Zp$, since group cohomology commutes with this flat base change for finite $G$, and $H^1(G,E(P))$ is killed by $p^a$. Put $M_0=\ker N_G$ and let $t=\sigma-1$ for a generator. Then $H^1(G,M)=M_0/tM$, a quotient of $M_0/tM_0$. The rational representation $M_0\otimes\Qp$ has no invariant part and decomposes with multiplicities $m_j$ of $\Qp(\zeta_{p^j})$, $1\leq j\leq a$. Filter $M_0$ by intersection with the successive sums of these rational constituents. The successive saturated lattice quotients have the respective pure types, and $t$ is injective on each. On a pure type $j$, the lattice is a torsion-free module over the discrete valuation ring $\Zp[\zeta_{p^j}]$, hence free of rank $m_j$, and its quotient by $t$ is $\Fp^{m_j}$. The snake lemma therefore yields a filtration of the finite group $M_0/tM_0$ with successive quotients $\Fp^{m_j}$.
+
+If its quotient $M_0/tM$ contains $(\mathbf Z/p^n\mathbf Z)^k$, then so does $M_0/tM_0$: the elementary divisor exponents of a quotient of a finite abelian primary group are bounded term by term by those of the original group, as follows by the surjections on $p^{j-1}$-multiple groups modulo $p^j$. Intersect such a subgroup with the filtration. Each successive quotient has at most $\min(k,m_j)$ dimensions since a subgroup or quotient of a group with at most $k$ cyclic factors has at most $k$ cyclic factors. Thus $kn\leq\sum_j\min(k,m_j)$. As the weights $\varphi(p^j)$ increase strictly with $j$, the cheapest allocation of $kn$ such dimensions with at most $k$ in each layer uses the first $n$ layers, giving
+\[
+ \rk_{\Zp} M_0=\sum_j\varphi(p^j)m_j
+ \geq k\sum_{j=1}^n\varphi(p^j)=k(p^n-1).
+\]
+The rank of $M_0$ is the actual rank increment since the invariant rational subspace is $E(K)\otimes\Qp$. The inequality $n\leq a$ also follows from restriction--corestriction. This proves the proposition without any finiteness assumption on $X$.
+\end{proof}
+
+The estimate is an obstruction to a different proposed strategy, not a construction of splitting fields. The rank-stable auxiliary fields just constructed cannot split nonzero primary torsors, irrespective of divisibility. A locally soluble torsor may admit splitting fields of small period-index degree, but there is no established mechanism guaranteeing the cyclic splitting fields with independently bounded rank growth needed to apply Proposition~\ref{prop:cap} to a compatible tower. Allowing a Galois closure with new torsion and unknown rank does not supply that bound. These gaps prevent a conclusion about $d$ from this route as well.
+
+\section{Scope, comparison and disclosure}
+The fixed-target module and labelled two-norm calculation are the new contributions of this note. The previous notes treated one cyclic transfer at a time and common-level finite-quotient orders; here the variety $A$ is held fixed and the exact integral exponent through all relative layers is proved by the norm identity \eqref{eq:lines}, not deduced from an order. The derivative descent in Lemma~\ref{lem:desc} computes the additional norm on actual deep roots, including the transverse local correction. The uniform bound concerns a simultaneous zero-norm lifting subspace, not the entire embedding in the divisible Sha. The latter is still unbounded by any argument here. At a fixed tame prime the $p$-part of the tame inertia of cyclic abelian extensions has bounded order (it is a quotient of the residue unit group); we have not produced a nested infinite tower with all the desired ramification or a uniform Iwasawa estimate in such a tower. The fields may change with the depth. Exceptional primes and the finiteness of the prime support of $\Sha(E/K)$ are not addressed.
+
+The twisting and norm methods rely on established arithmetic of Selmer groups \cite{mrrank,mrstability}, the corrected cochain obstruction and commutator method are closely related to Section 3.5 of Burungale--Tian \cite{bt}, and the dual isogeny comparison and labelled capitulation maps have established precedents \cite{ddquot,ga}. Beneish--Kundu--Ray study rank and Sha growth in cyclic extensions \cite{bkr}; Ouyang--Xie establish unbounded growth of the dimension of primary Sha torsion for a fixed abelian variety in degree-$p$ cyclic extensions \cite{ox}. The latter concerns growth of torsion rank at fixed extension degree, whereas our fixed-target theorem computes the full finite module at increasing extension degree, with stable rational points and labelled deep-root norm maps. Graham's 1 December 2026 research preprint studies primary invariant groups for analytic-rank-zero elliptic curves over $\mathbf Q$ \cite{graham}; its stated hypotheses and invariant-group question differ from this fixed auxiliary trace kernel over arbitrary $K$ with unknown divisible base Sha. A targeted literature check did not locate the exact fixed-kernel depth formula with the three-component derivative and simultaneous-lift bound in this combination. No priority or publishability claim is made; independent verification and a more complete priority search are necessary.
+
+\paragraph{AI assistance.} This research note was developed in normal ChatGPT under the user's direction, with substantial AI assistance (GPT-6.2) in the mathematical construction, proof writing, adversarial review, literature comparison and typesetting. No separate agents or external submission, posting or communication were used. The earlier research notes are preserved. This manuscript is unrefereed; compilation is not mathematical certification. It does not solve MathDB problem \#355259, and no prize eligibility is claimed.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{milne} J. S. Milne, \emph{Arithmetic Duality Theorems}, 2nd ed., BookSurge, 2006 (especially Chapter I, local/global duality and isogenies).
+\bibitem{serrelocal} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979.
+\bibitem{mrrank} B. Mazur and K. Rubin, Finding large Selmer rank via an arithmetic theory of local constants, Ann. of Math. \textbf{166} (2007), 579--612, \href{https://arxiv.org/abs/math/0512085}{arXiv:math/0512085}.
+\bibitem{mrstability} B. Mazur and K. Rubin, with an appendix by M. Larsen, Diophantine stability, Amer. J. Math. \textbf{140} (2018), 571--616, \href{https://arxiv.org/abs/1503.04642}{arXiv:1503.04642}.
+\bibitem{bt} A. Burungale and Y. Tian, Notes on the $p$-converse to the Gross--Zagier and Kolyvagin theorem for odd $p$, as announced by OpenAI, 5 December 2026, \href{https://arxiv.org/abs/2612.09147}{arXiv:2612.09147v1}.
+\bibitem{ps} B. Poonen and M. Stoll, The Cassels--Tate pairing on polarized abelian varieties, Ann. of Math. \textbf{150} (1999), 1109--1149, \href{https://arxiv.org/abs/math/9911267}{arXiv:math/9911267}.
+\bibitem{ms} A. Morgan and A. Smith, The Cassels--Tate pairing for finite Galois modules, \href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530}.
+\bibitem{ddquot} T. Dokchitser and V. Dokchitser, On the Birch--Swinnerton-Dyer quotients modulo squares, Ann. of Math. \textbf{172} (2010), 567--596, \href{https://arxiv.org/abs/math/0610290}{arXiv:math/0610290}.
+\bibitem{ga} C. D. Gonz\'alez--Avil\'es, The norm map and the capitulation kernel, J. Number Theory (2019), \href{https://doi.org/10.1016/j.jnt.2019.01.001}{DOI:10.1016/j.jnt.2019.01.001}, \href{https://arxiv.org/abs/1803.03574}{arXiv:1803.03574}.
+\bibitem{bkr} L. Beneish, D. Kundu and A. Ray, Rank jumps and growth of Shafarevich--Tate groups for elliptic curves in $\mathbf Z/p\mathbf Z$-extensions, J. Aust. Math. Soc. \textbf{116} (2024), 1--38, \href{https://doi.org/10.1017/S1446788723000034}{DOI:10.1017/S1446788723000034}.
+\bibitem{ox} Y. Ouyang and J. Xie, The growth of Tate--Shafarevich groups in cyclic extensions, Compos. Math. (2022), \href{https://doi.org/10.1112/S0010437X22007734}{DOI:10.1112/S0010437X22007734}.
+\bibitem{graham} P. Graham, The $p$-primary Tate--Shafarevich groups of elliptic curves in cyclic extensions and their invariant parts, 1 December 2026, research preprint, \href{https://hexagonmath.org/2612.00109v2}{Hexagon 2612.00109v2}.
+\bibitem{mathdb} MathDB problem 355259, \href{https://mathdb.com/p/355259/shafarevich-tate-finiteness-conjecture-for-elliptic-curves}{Finiteness of Tate--Shafarevich groups of elliptic curves}.
+\end{thebibliography}}
+\end{document}

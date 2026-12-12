@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Prescribing tame Selmer obstructions and stability in cyclic extensions},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Fp}{\mathbf F_p}
+\newcommand{\Zp}{\mathbf Z_p}
+\newcommand{\Qp}{\mathbf Q_p}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cork}{\operatorname{corank}_{\Zp}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\DeclareMathOperator{\Frob}{Frob}
+\title{Prescribing tame Selmer obstructions and stability in cyclic extensions}
+\author{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}\quad\href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\\[2pt]\small Research note for MathDB problem \#355259}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E/K$ be an elliptic curve over a number field, and let $p$ be an odd prime such that $E[p]$ is absolutely irreducible and its Galois image contains $-I$. We show that a symmetric first-order obstruction form on the entire mod-$p$ Selmer group can be prescribed at a single good auxiliary prime whose Frobenius acts by $-I$. The construction uses cup-product primitives, commutators in the torsion-field kernel, and global reciprocity. For every $a\geq1$, it gives infinitely many cyclic extensions $L/K$ of degree $p^a$, split at any prescribed finite set and totally ramified at just one finite prime, for which restriction on mod-$p$ Selmer groups is an isomorphism and $E(L)=E(K)$. The primary Selmer corank is unchanged, and restriction on the primary Tate--Shafarevich groups is injective with cokernel of order at most $p^{a\dim_{\Fp}\Sel_p(E/K)}$. More precisely, each primitive nontrivial cyclotomic factor of the Weil restriction has no rational points other than zero and has primary Tate--Shafarevich group isomorphic, as an $\Fp$-space, to $\Sel_p(E/K)$. The norm maps in each degree-$p$ step are surjective with kernel the $p$-torsion of the upstairs primary group: the exponents of its finite cyclic summands increase by one, while the divisible corank is unchanged. No finiteness or rank conjecture is assumed. This is a relative arithmetic control result, not a proof of finiteness of $\Sha(E/K)$.
+\end{abstract}
+
+\section{Statement and scope}
+The Shafarevich--Tate finiteness problem asks whether $\Sha(E/K)$ is finite for every elliptic curve over every number field \cite{mathdb}. For a fixed prime $p$, descent gives
+\begin{equation}\label{eq:kummer}
+0\longrightarrow E(K)/pE(K)\longrightarrow \Sel_p(E/K)
+ \longrightarrow\Sha(E/K)[p]\longrightarrow0.
+\end{equation}
+Write $A=E[p^\infty]$, $V=E[p]$, and
+\[
+\Sel_{p^\infty}(E/F)=\ker\left(H^1(F,A)\to\prod_w H^1(F_w,E)[p^\infty]\right)
+\]
+for any number field $F/K$. The finite group $\Sel_p(E/F)$ has its usual Kummer local conditions. There is no assumption that either $\Sha(E/K)[p^\infty]$ or the full Tate--Shafarevich group is finite.
+
+Our method differs from detecting classes at good reduction places: the key auxiliary primes have \emph{zero} local cohomology for $V$. The information is in a secondary cup-product invariant, which controls whether a global class lifts through a tamely twisted coefficient extension. The immediate inspiration is the tame deformation and commutator argument of the announced low-corank converse and the recent account by Burungale and Tian \cite{oa,bt}. We use a single tame ray-class character, without imposing anticyclotomic symmetry.
+
+\begin{theorem}[Cyclic stability and finite primary transfer]\label{thm:main}
+Suppose $p$ is odd, $V=E[p]$ is absolutely irreducible as an $\Fp[G_K]$-module, and $-I$ belongs to the image of $G_K$ on $V$. Set $s=\dim_{\Fp}\Sel_p(E/K)$. For each integer $a\geq1$ and finite set of places $S_0$ of $K$, there are infinitely many cyclic extensions $L/K$ of degree $p^a$ with the following properties.
+\begin{enumerate}
+\item Every place in $S_0$, every bad reduction place of $E$, and every place above $p$ splits completely. Exactly one finite prime $q$ ramifies, totally and tamely; $q$ is of good reduction, and $\Frob_q$ acts on $V$ as $-I$.
+\item $E(L)=E(K)$, and $\res:\Sel_p(E/K)\xrightarrow{\sim}\Sel_p(E/L)$. In particular restriction identifies $\Sha(E/K)[p]$ with $\Sha(E/L)[p]$.
+\item $\cork\Sel_{p^\infty}(E/L)=\cork\Sel_{p^\infty}(E/K)$. Restriction on $\Sha[p^\infty]$ is injective, and its cokernel is killed by $p^a$ and has order at most $p^{as}$.
+\item For $1\leq j\leq a$, let $L_j$ be the intermediate field of degree $p^j$ over $K$, and let
+\[
+ B_j=\ker\left(\operatorname{Res}_{L_j/K}E
+       \xrightarrow{\Tr_{L_j/L_{j-1}}}\operatorname{Res}_{L_{j-1}/K}E\right),
+\qquad L_0=K.
+\]
+The kernel is connected, $\dim B_j=\varphi(p^j)$, $B_j(K)=0$, and
+\begin{equation}\label{eq:transfer}
+ \Sha(B_j/K)[p^\infty]\simeq\Sel_p(E/K)\simeq (\mathbf Z/p\mathbf Z)^s
+\end{equation}
+as finite $\Fp$-vector spaces. In fact the group on the left is killed by $1-\zeta_{p^j}$ under the natural cyclotomic endomorphism action.
+\end{enumerate}
+\end{theorem}
+The residual assumptions hold at all sufficiently large primes for a fixed non-CM elliptic curve over a number field, by Serre's open image theorem \cite{serre}. The hypotheses also allow some nonsurjective residual images. The theorem does not assert an analogous conclusion at $p=2$, at reducible primes, or for general CM images.
+
+The proof below gives a stronger prescription theorem for a first-order matrix. Absolute irreducibility and the central scalar are used explicitly; no independence of cohomology classes over a torsion field is taken for granted.
+
+\section{Cup-product primitives}
+Fix a finite set $S$ containing the archimedean places, all primes above $p$, all bad primes, and $S_0$. Enlarge it by finitely many primes so that the class group of the ring of $S$-integers $\mathcal O_{K,S}$ is trivial. This can always be done by choosing primes whose ideal classes generate the class group. We will also include one good finite place $v_0$ in $S$ for the torsion argument in Section~\ref{sec:arithmetic}.
+
+Write $G=G_{K,S}$ for the Galois group of the maximal extension unramified outside $S$, $\rho:G\to\operatorname{GL}(V)$ for the residual representation, and $\chi_p:G\to\Fp^\times$ for its determinant (the cyclotomic character). The additive Weil pairing is denoted
+\[
+ e: V\times V\longrightarrow \mu_p.
+\]
+We use additive notation for $\mu_p$, choose a basis to identify it with $\Fp$ as a vector space, and retain its cyclotomic Galois action. Let $D=\Sel_p(E/K)\subset H^1(G,V)$. This identification follows from the Kummer local conditions: outside $S$ the curve has good reduction and $p$ is invertible, so the finite Kummer subgroup is the unramified subgroup. For example, this follows by reducing the isogeny $[p]$ and using Lang's theorem over the residue field. At every place the Kummer subgroup is self-annihilating under local Tate duality \cite{milne}.
+
+For continuous cocycles $x,y$ representing classes in $D$, put
+\[
+ (x\smile y)(g,h)=e(x(g),\rho(g)y(h)).
+\]
+The localizations of $[x\smile y]\in H^2(G,\mu_p)$ at every place in $S$ vanish by the local Kummer orthogonality. The kernel of localization in degree two is zero: by Poitou--Tate duality it is dual to the group of $\mathbf Z/p\mathbf Z$-valued characters of $G$ trivial at all places of $S$. Such characters are unramified everywhere and split at $S$, so vanish by $\Cl(\mathcal O_{K,S})=0$. Here and throughout we use the usual modified cohomology at real places; $p$ is odd. Hence there is a continuous one-cochain $\beta_{x,y}:G\to\mu_p$ with
+\begin{equation}\label{eq:primitive}
+ d\beta_{x,y}=x\smile y,
+ \qquad d\beta(g,h)=\chi_p(g)\beta(h)-\beta(gh)+\beta(g).
+\end{equation}
+The cochain is normalized at the identity automatically by this equation.
+
+For $a\geq1$ call an element $\gamma\in G$ admissible if it acts on $V$ by $-I$, fixes $\mu_{p^a}$, and fixes chosen $p^a$-th roots of a finite generating set of $\mathcal O_{K,S}^{\times}$. These roots and the cyclotomic fields lie in the maximal extension unramified outside $S$. The choice of roots is immaterial when the roots of unity are fixed.
+
+\begin{lemma}[Corrected evaluation]\label{lem:pair}
+For an admissible $\gamma$, the expression
+\begin{equation}\label{eq:B}
+ C_\gamma(x,y)=\beta_{x,y}(\gamma)-e\big((\rho(\gamma)-I)^{-1}x(\gamma),y(\gamma)\big)
+\end{equation}
+defines a well-defined symmetric bilinear form $D\times D\to\Fp$.
+\end{lemma}
+\begin{proof}
+The matrix $\rho(\gamma)-I=-2I$ is invertible. Two primitives differ by a one-cocycle. Since $\Cl(\mathcal O_{K,S})=0$, Kummer theory identifies $H^1(G,\mu_p)$ with $\mathcal O_{K,S}^\times/(\mathcal O_{K,S}^\times)^p$. All these cocycles vanish at $\gamma$; coboundaries also vanish there because $\chi_p(\gamma)=1$. Thus the expression is independent of the primitive.
+
+If $x$ is changed by $du$, the primitive can be changed by $u\smile y$, with $u$ a zero-cochain. The correction changes by the same $e(u,y(\gamma))$. If $y$ is changed by $dw$, the primitive changes by $-x\smile w$. With $U=(\rho(\gamma)-I)^{-1}x(\gamma)$, the change in \eqref{eq:B} is
+\[
+ -e((\rho(\gamma)-I)U,\rho(\gamma)w)
+ -e(U,(\rho(\gamma)-I)w)=0,
+\]
+by invariance of $e$ at determinant one. This proves independence of cocycle representatives. Bilinearity follows by taking linear combinations of primitives. For symmetry let $f(g)=e(x(g),y(g))$. Direct expansion of the cocycle rule gives $df=y\smile x-x\smile y$. Thus $\beta_{x,y}+f$ is a primitive for $y\smile x$. Write $M=\rho(\gamma)$, $U=(M-I)^{-1}x(\gamma)$, and $W=(M-I)^{-1}y(\gamma)$. The difference of the two corrected evaluations is
+\begin{align*}
+ &e((M-I)U,(M-I)W)+e(U,(M-I)W)+e((M-I)U,W)\\
+ &\hspace{1em}=e(MU,MW)-e(U,W)=0.
+\end{align*}
+\end{proof}
+
+\section{Prescribing the whole obstruction matrix}
+\begin{lemma}[Joint independence]\label{lem:ind}
+If $x_1,\ldots,x_s$ are cocycles representing a basis of $D$, then the map
+\[
+ H\longrightarrow V^s,\qquad h\longmapsto (x_1(h),\ldots,x_s(h)),
+ \qquad H=\ker\rho,
+\]
+is surjective. It remains surjective on $H'=H\cap\ker\chi_{p^a}$, where $\chi_{p^a}$ is the cyclotomic character modulo $p^a$.
+\end{lemma}
+\begin{proof}
+The restriction map $H^1(G,V)\to H^1(H,V)$ is injective. Indeed the kernel is inflated from $H^1(\rho(G),V)$, and the latter vanishes by the central scalar calculation: for a central $z=-I$ and a cocycle $b$, $(z-I)b(g)=(g-I)b(z)$, so $b$ is a coboundary. On $H$, the cocycles are homomorphisms into $V$ and their joint image is a $G$-stable $\Fp$-subspace of $V^s$. Since $V$ is absolutely irreducible, this direct sum is semisimple and $\operatorname{End}_G(V)=\Fp$. A proper submodule is annihilated by a nonzero $G$-map $V^s\to V$, hence gives a nonzero scalar linear combination of the $x_i$ vanishing on $H$. This contradicts injectivity of restriction. For $H'$, let $W$ be the image. The induced surjection $H/H'\to V^s/W$ is equivariant for conjugation. Its source has trivial conjugation action because it embeds in the abelian cyclotomic quotient. On the target the element with residual action $-I$ acts by $-1$. Since $p$ is odd, the target is zero.
+\end{proof}
+
+\begin{theorem}[Matrix prescription]\label{thm:matrix}
+For every symmetric bilinear form $C:D\times D\to\Fp$ and every $a\geq1$, there is an admissible $\gamma\in G$ with $C_\gamma=C$. Consequently there are infinitely many good primes $q\notin S$ such that
+\begin{enumerate}
+\item $\rho(\Frob_q)=-I$ and $\#k_q\equiv1\pmod{p^a}$;
+\item every $S$-unit is a $p^a$-th power in the residue field $k_q$;
+\item the corrected evaluations at $\Frob_q$ give the prescribed form $C$.
+\end{enumerate}
+Here one chooses a Frobenius representative compatible with the fixed finite Galois data defining the evaluations.
+\end{theorem}
+\begin{proof}
+First pick $g\in G$ with $\rho(g)=-I$. Its cyclotomic action modulo $p^a$ is in the $p$-group congruent to $1$ modulo $p$. Raising $g$ to $p^a$ kills that action while preserving $-I$. On this cyclotomic kernel the Kummer cocycles for the chosen $S$-units modulo $p^a$ are homomorphisms. Raising again to $p^a$ kills them all. We have an admissible $\gamma_0=g^{p^{2a}}$.
+
+Fix basis cocycles $x_i$ and primitives $\beta_{ij}$. If $h,k\in H'$, their commutator $\sigma=[h,k]=hkh^{-1}k^{-1}$ lies in $H'$ and kills all $S$-unit Kummer homomorphisms modulo $p^a$, as well as all $x_i$. On $H'$ equation \eqref{eq:primitive} reads
+\[
+ \beta_{ij}(hk)=\beta_{ij}(h)+\beta_{ij}(k)-e(x_i(h),x_j(k)).
+\]
+Comparing $hk=\sigma kh$ with $kh$ and using $x_i(\sigma)=0$ gives
+\begin{equation}\label{eq:comm}
+ \beta_{ij}(\sigma)=-e(x_i(h),x_j(k))+e(x_i(k),x_j(h)).
+\end{equation}
+For any admissible $\gamma$, replacing it by $\gamma\sigma$ preserves admissibility, does not change the cocycle values $x_i(\gamma)$, and adds $\beta_{ij}(\sigma)$ to the $(i,j)$ entry of $C_\gamma$. Products of such commutators add their primitive values because the cocycles vanish on them.
+
+By Lemma~\ref{lem:ind}, choose $h,k\in H'$ whose joint images have only coordinate $i$ nonzero, with values $u,w\in V$. Formula \eqref{eq:comm} then changes only the diagonal $(i,i)$ entry, by $-2e(u,w)$. Every scalar is possible because $p$ is odd and the Weil pairing is nondegenerate. For $i\neq j$, take $h$ with only coordinate $i$ equal to $u$ and $k$ with only coordinate $j$ equal to $w$. The only changed entries are $(i,j)$ and $(j,i)$, both by $-e(u,w)$. These changes span the full space of symmetric matrices, so a product of commutators changes $C_{\gamma_0}$ into $C$.
+
+All the finitely many cocycles, primitives, cyclotomic data and unit-root data factor through a finite quotient of $G$ (a continuous finite-valued cochain on a profinite group factors through a finite quotient). Chebotarev's theorem applied to the conjugacy class of the image of the resulting $\gamma$ gives infinitely many primes outside $S$. By choosing a prime above $q$ in that finite Galois extension, take the Frobenius representative with the specified image. The unit-root condition implies the residue-power condition. This proves the assertion. If $s=0$ the matrix is empty, and $\gamma_0$ itself suffices.
+\end{proof}
+
+\section{Local reciprocity and cyclic deformations}\label{sec:deform}
+Fix $a$ and apply Theorem~\ref{thm:matrix} to a nonsingular symmetric form on $D$ (for example the identity in any chosen basis). Fix a prime $q$ supplied by the theorem. Since the $S$-ideal class group is trivial, the ray class group for modulus $q$ in the $S$-integers has the exact presentation
+\[
+ \mathcal O_{K,S}^{\times}\longrightarrow k_q^{\times}
+  \longrightarrow \Cl_q(\mathcal O_{K,S})\longrightarrow 0.
+\]
+Equivalently this is the ordinary ray class group with the classes of the finite primes in $S$ killed. Because $k_q^\times$ is cyclic of order divisible by $p^a$ and the images of $S$-units are $p^a$-th powers, class field theory gives a surjective character
+\[
+ \tau_a:G_{K,S\cup\{q\}}\longrightarrow \mathbf Z/p^a\mathbf Z
+\]
+trivial at all places in $S$ and surjective on inertia at $q$. Let $L$ be its fixed field and let $\tau$ denote reduction modulo $p$. This gives exactly the asserted ramification and splitting. At $q$, $H^1(K_q,V)=0$: the unramified representation has no invariants, since Frobenius is $-I$; local duality and the local Euler characteristic formula for finite modules of order prime to the residue characteristic give the vanishing. Alternatively the unramified and tame-inertia summands vanish by $\rho(\Frob_q)-I=-2I$ and $\#k_q=1$ in $\Fp$.
+
+For $1\leq b\leq p^a$ let $R_b=\Fp[t]/(t^b)$ and $V_b=V\otimes_{\Fp}R_b$, with action
+\[
+ g(v\otimes r)=\rho(g)v\otimes (1+t)^{\tau_a(g)}r.
+\]
+The action is well-defined because $(1+t)^{p^a}=1$ in $R_b$. Define $D_b$ as the subgroup of $H^1(G_{K,S\cup\{q\}},V_b)$ subject to the following local conditions. At $v\in S$ require each coefficient of the local class to lie in the ordinary Kummer subspace for $V$; this is canonical because $\tau_a$ is zero there. Outside $S\cup\{q\}$ the global cohomology already imposes the unramified condition. At $q$ there is no extra condition, since by filtration from $V$ we have $H^1(K_q,V_b)=0$. In particular $D_1=D$: any class in $D_1$ is unramified at $q$, and hence inflates from $G_{K,S}$ (its cocycle is zero on inertia, which acts trivially on $V$).
+
+\begin{proposition}[First-order obstruction]\label{prop:lift}
+For an arbitrary form prescribed by Theorem~\ref{thm:matrix}, the image of $D_2\to D_1$ lies in its radical. In particular for our nonsingular choice, $D_2\to D_1$ is zero.
+\end{proposition}
+\begin{proof}
+If a lift of $x\in D$ is represented by a cocycle $x+t x'$ in $V_2$, the constant coefficient can be made the fixed cocycle $x$ by subtracting a coboundary. Expansion of the twisted cocycle rule gives
+\[
+ dx'=-\tau\smile x.
+\]
+For any $y\in D$, inflate $\beta=\beta_{x,y}$ from $G$ and form
+\[
+ Z=x'\smile y-\tau\smile\beta\in C^2(G_{K,S\cup\{q\}},\mu_p).
+\]
+The Leibniz rule for the cup differential and \eqref{eq:primitive} show $dZ=0$. At a place of $S$ the character is zero, and $x'$ and $y$ have local Kummer classes, so $\inv_v Z=0$ by local duality. At every finite place outside $S\cup\{q\}$ this two-cocycle is unramified, hence has zero invariant (the procyclic residue Galois group has $p$-cohomological dimension one). The archimedean invariants vanish at odd $p$.
+
+At $q$ the cocycles $x,y$ are unramified and locally coboundaries. Let $M=\rho(\Frob_q)$ and $U=(M-I)^{-1}x(\Frob_q)$, so $x=dU$ on the decomposition group. Then $x'-\tau\smile U$ is a local one-cocycle, and its cup with the coboundary $y$ is a coboundary. Thus locally $Z$ is cohomologous to
+\[
+ -\tau\smile z,\qquad z=\beta-U\smile y.
+\]
+The cochain $z$ is an unramified local one-cocycle because $d\beta=x\smile y$, and its value at Frobenius is precisely $C_{\Frob_q}(x,y)$. The pairing of a character nontrivial on tame inertia with a nonzero unramified $\mu_p$-valued class has nonzero local invariant. Explicitly, since $\mu_p\subset K_q$, Kummer theory identifies the unramified line with $k_q^\times/(k_q^\times)^p$; local reciprocity evaluates $\tau$ on that line, nontrivially because $\tau$ is nonzero on inertia. Therefore $\inv_q(\tau\smile z)=0$ if and only if $C_{\Frob_q}(x,y)=0$.
+
+Global reciprocity applied to $Z$ says that this last invariant is zero, since all the others are zero. Thus $C(x,y)=0$ for every $y\in D$, proving the proposition. Notice that local Kummer conditions were needed on both the constant class and the linear coefficient at $S$. A global lift without these conditions is not asserted to be obstructed.
+\end{proof}
+
+\begin{corollary}[All augmentation layers]\label{cor:layers}
+For the nonsingular choice of form, multiplication by $t^{b-1}$ induces an isomorphism $D\xrightarrow{\sim}D_b$ for every $1\leq b\leq p^a$. In particular $tD_b=0$.
+\end{corollary}
+\begin{proof}
+The exact sequence $0\to V_{b-1}\xrightarrow{t}V_b\to V_1\to0$ gives injection on $H^1$ from the first term, since $H^0(G_{K,S\cup\{q\}},V_1)=0$. Its image is the kernel of reduction. At places in $S$ division by $t$ preserves the Kummer condition, since the coefficients are split. At $q$ all local $H^1$ groups vanish. These facts give exactness at $D_b$ as well. For $b\geq2$ the reduction $D_b\to D_1$ factors through $D_2$, whose reduction is zero by Proposition~\ref{prop:lift}. Hence $D_b=tD_{b-1}$. Induction proves the result. This is a finite group-ring argument, not a passage to a limiting character or a density-depth interchange.
+\end{proof}
+
+\section{Arithmetic consequences}\label{sec:arithmetic}
+\subsection{Restriction and mod-\texorpdfstring{$p$}{p} Selmer stability}
+Let $\Delta=\Gal(L/K)=\langle\sigma\rangle$. There is an isomorphism of $\Fp$-algebras $\Fp[\Delta]\simeq R_{p^a}$ sending $\sigma$ to $1+t$. With the corresponding diagonal action on $V\otimes\Fp[\Delta]$, Shapiro's lemma identifies its cohomology with that of $V$ over $L$. Either convention for the regular action gives the same result after replacing $\sigma$ by its inverse. The local Kummer conditions agree under this identification: at places of $S$ all primes split, at $q$ the extension is totally ramified and the residual Frobenius is still $-I$, and elsewhere the extension is unramified at good reduction places. At the latter places both Kummer conditions are the unramified ones. Hence
+\[
+ \Sel_p(E/L)\simeq D_{p^a}.
+\]
+The restriction map corresponds to the coefficient inclusion $V\to V\otimes\Fp[\Delta]$, $v\mapsto v\otimes\sum_{\delta\in\Delta}\delta$. In characteristic $p$ this sum equals $t^{p^a-1}$. Corollary~\ref{cor:layers} therefore proves the claimed isomorphism on mod-$p$ Selmer groups. All of $\Sel_p(E/L)$ is fixed by $\Delta$. The same statements hold for each intermediate layer, by the identical argument with $b=p^j$ and the quotient character of order $p^j$.
+
+\subsection{A finite-order module lemma}
+\begin{lemma}\label{lem:module}
+Let $X$ be a finitely generated $\Zp$-module, $p$ odd, and $g$ an automorphism of order dividing $p^a$. If $(g-1)X\subset pX$, then $p^a(g-1)X=0$. In particular $g$ acts trivially on $X\otimes\Qp$. If $X$ can be generated by $s$ elements, the finite group $(g-1)X$ has order at most $p^{as}$.
+\end{lemma}
+\begin{proof}
+Put $U=g-1$ and $Y=UX$. Since $U^kX\subset p^{k-1}Y$ for every $k\geq1$, expanding $g^{p^a}=1$ gives
+\[
+ p^aY\subseteq\sum_{k=2}^{p^a}\binom{p^a}{k}U^kX
+ \subseteq p^{a+1}Y.
+\]
+Indeed $v_p\binom{p^a}{k}\geq a-v_p(k)$, and $k-1-v_p(k)\geq1$ for $k\geq2$ when $p$ is odd. Nakayama's lemma applied to $p^aY$ gives $p^aY=0$. The image $Y$ is generated by at most $s$ elements. The remaining assertions follow.
+\end{proof}
+
+\subsection{Mordell--Weil stability}
+There is no nonzero $p$-torsion over $L$. Indeed $V^{G_L}$ is $G_K$-stable by normality. By irreducibility it would have to be all of $V$ if nonzero, forcing $\rho$ to factor through the $p$-group $\Delta$, incompatible with $-I$ for odd $p$. Thus $E(L)[p^\infty]=0$. The Kummer image of $E(L)/pE(L)$ lies in the fixed Selmer group. Apply Lemma~\ref{lem:module} to the torsion-free $\Zp$-module $E(L)\otimes\Zp$ to obtain trivial action of $\Delta$ there, and hence equality of Mordell--Weil ranks over $K$ and $L$.
+
+We may moreover arrange equality of the full groups, rather than only ranks. Recall the good place $v_0\in S$ chosen before constructing $q$. Exclude the finitely many possible $q$ whose residue characteristic $\ell$ equals that of $v_0$ or divides $\#E(k_{v_0})$. Since $v_0$ splits in $L$, reduction at a place above it rules out any $\ell$-torsion in $E(L)$. Torsion of order prime to $\ell$ is unramified at $q$ by good reduction. Every nontrivial subextension of $L/K$ ramifies at $q$, so no such torsion can be new over $L$. Consequently $E(L)_{\rm tors}=E(K)_{\rm tors}$. For any $P\in E(L)$, the differences $\delta P-P$ are torsion by rank stability, and they give a homomorphism $\Delta\to E(K)_{\rm tors}$. Its image is zero because $E(L)[p]=0$. Thus $P\in E(K)$, proving $E(L)=E(K)$. The same equality holds in every intermediate field.
+
+\subsection{Full primary Selmer corank and a relative bound}
+For $F=K,L$, the absence of $p$-torsion implies
+\[
+ \Sel_p(E/F)=\Sel_{p^\infty}(E/F)[p].
+\]
+This follows from the coefficient sequence $0\to V\to A\xrightarrow{p}A\to0$ and the local Kummer diagrams; the possible local kernel $E(F_w)[p^\infty]/p$ is itself a Kummer image. The dual modules $X_F=\Sel_{p^\infty}(E/F)^\vee$ are finitely generated $\Zp$-modules, since their reductions modulo $p$ are finite (here $\vee$ denotes Pontryagin dual). Inflation--restriction gives an isomorphism on unrestricted primary cohomology onto invariants, because $A^{G_L}=0$. It also identifies the Selmer groups:
+\begin{equation}\label{eq:control}
+ \Sel_{p^\infty}(E/K)\xrightarrow{\sim}\Sel_{p^\infty}(E/L)^\Delta.
+\end{equation}
+For clarity, at $S$ the local conditions descend by complete splitting; at $q$ local cohomology with $A$ is zero (filter each $E[p^n]$ by copies of $V$ and pass to the direct limit). At other finite places, good reduction and unramified extension give the descent of the unramified condition: the inertia groups are unchanged. The Kummer subgroup with $A$ at a good prime away from $p$ is the unramified subgroup, which is zero because Frobenius minus one acts surjectively on $A$ (it is invertible over $\Qp$). These observations prove \eqref{eq:control}, with no global finiteness assumption.
+
+By the mod-$p$ result, $X_L/pX_L$ has dimension $s$ and trivial $\Delta$-action. Dualizing \eqref{eq:control} gives $X_L/(\sigma-1)X_L\simeq X_K$. Lemma~\ref{lem:module} applied to $X_L$ proves that the kernel is finite, killed by $p^a$, and of order at most $p^{as}$. Thus the two primary Selmer coranks agree. The primary Kummer exact sequences over $K,L$ now have identical Mordell--Weil terms by $E(L)=E(K)$. Taking their quotient identifies the cokernel on primary Tate--Shafarevich groups with the cokernel on primary Selmer groups, namely $((\sigma-1)X_L)^\vee$. This proves the claimed injection and bound. The finite-level identification of $\Sha[p]$ follows in the same way from \eqref{eq:kummer}.
+
+\subsection{Transfer to the primitive nontrivial factors}
+We give the extra integral argument for \eqref{eq:transfer}, since stability of the mod-$p$ Selmer group alone would not imply the asserted exact size of these finite primary groups.
+
+Fix $j$, put $d=p^j$, and write $\Delta_j=\Gal(L_j/K)$, with generator $g$ induced by $\sigma$. Over $\overline K$ the trace map defining $B_j$ is the product of sum maps on blocks of $p$ copies of $E$. Its kernel is connected, of dimension $d-d/p$. The action of $\Delta_j$ on the kernel factors through the cyclotomic ring $\mathbf Z[\zeta_d]$: the polynomial $\Phi_d(g)=1+g^{d/p}+\cdots+g^{(p-1)d/p}$ is the norm operator for the top degree-$p$ layer and vanishes on the kernel. Put $\lambda=g-1$ in this ring (its sign relative to $1-\zeta_d$ is irrelevant). It is an isogeny of $B_j$, and $\lambda^{\varphi(d)}=pu$ for a unit $u$ in $\mathbf Z[\zeta_d]$.
+
+To check the coefficient lattice, let $T=T_pE$ and
+\[
+ I_j=\ker\bigl(\Zp[\Delta_j]\longrightarrow\Zp[\Delta_{j-1}]\bigr).
+\]
+The sum map on the split products gives $T_pB_j=T\otimes_{\Zp} I_j$ with diagonal action. The ideal $I_j$ is generated by $g^{d/p}-1$, whose annihilator in $\Zp[\Delta_j]$ is the ideal generated by $\Phi_d(g)$, as follows by factoring $g^d-1=(g^{d/p}-1)\Phi_d(g)$ in the polynomial ring. Thus $I_j\simeq\Zp[\zeta_d]$, with $g$ acting by $\zeta_d$. Since $p$ is odd, $\varphi(d)\geq2$. For $b=1,2$,
+\[
+ I_j/\lambda^b I_j\simeq \Fp[t]/(t^b),\qquad \lambda\leftrightarrow t,
+\]
+by the Eisenstein polynomial for $\zeta_d-1$ (equivalently the cyclotomic discrete valuation ring has residue field $\Fp$ and $p$ belongs to $(\lambda^2)$). The identification of $B_j[\lambda^b]$ with $T_pB_j/\lambda^b T_pB_j$ follows from $B_j[p^\infty]\simeq (T_pB_j\otimes\Qp)/T_pB_j$ and multiplication by $\lambda^b$. Therefore
+\begin{equation}\label{eq:coeff}
+ B_j[\lambda^b]\simeq V\otimes R_b\quad(b=1,2)
+\end{equation}
+with the twisted action used in Section~\ref{sec:deform}; the character is the reduction of $\tau_a$ to order $p^j$. The inclusion from $b=1$ to $b=2$ corresponds to multiplication by $t$.
+
+We check the local isogeny Selmer conditions in \eqref{eq:coeff}. At a split place of $S$, $B_j$ is the product of copies of $E$ described by the integral lattice $I_j^{\mathbf Z}=\ker(\mathbf Z[\Delta_j]\to\mathbf Z[\Delta_{j-1}])$. The endomorphism $\lambda^b$ is an integral matrix on this lattice. Since $pI_j^{\mathbf Z}\subseteq\lambda^b I_j^{\mathbf Z}$ for $b\leq2$, the local Kummer subspace is the tensor of the ordinary $E[p]$ Kummer subspace with $I_j^{\mathbf Z}/\lambda^b I_j^{\mathbf Z}$. One explicit verification is to divide a point $P$ of $E(K_v)$ by $p$ and then apply the integral matrix $p\lambda^{-b}$ to its lattice coordinate. This gives a $\lambda^b$-division point of $P\otimes l$, and its cocycle in \eqref{eq:coeff} is exactly the $p$-Kummer cocycle of $P$ tensored with $l$ modulo $\lambda^b$. These elementary tensors generate the local point group modulo $\lambda^b$; the description follows. At $q$ all the relevant local cohomology vanishes by the filtration. At any other finite prime outside $S$, $B_j$ has good reduction (it becomes a product of good reduction elliptic curves over an unramified extension), so the Kummer condition for the $p$-power isogeny is unramified. This last assertion follows as for $E[p]$, by reduction and the finite-field Lang theorem. Thus the isogeny Selmer groups $\Sel_{\lambda^b}(B_j/K)$ identify with $D_b$ for $b=1,2$.
+
+The rational points of $B_j$ are the kernel of the relative trace on $E(L_j)$. Since $E(L_j)=E(L_{j-1})=E(K)$, this trace is multiplication by $p$, whose kernel on $E(K)$ is zero. Hence $B_j(K)=0$. The Kummer sequences for $\lambda$ and $\lambda^2$ identify their Selmer groups with $\Sha(B_j/K)[\lambda]$ and $\Sha(B_j/K)[\lambda^2]$. Corollary~\ref{cor:layers} gives
+\[
+ \Sha(B_j/K)[\lambda]\xrightarrow{\sim}\Sha(B_j/K)[\lambda^2]
+\]
+by the natural inclusion. A $\lambda$-power-torsion element not killed by $\lambda$ would, after multiplication by a suitable power of $\lambda$, yield an element killed by $\lambda^2$ but not by $\lambda$. There is no such element. Since $p$ is associated to $\lambda^{\varphi(d)}$, the primary $p$-torsion and the $\lambda$-power-torsion coincide. Thus the whole primary group equals $\Sha(B_j/K)[\lambda]\simeq D$, as claimed. This finishes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Exact growth of the finite primary summands}\label{sec:growth}
+The norm sequences make the limitation of this construction particularly explicit. Write the base primary group as
+\[
+ \Sha(E/K)[p^\infty]\simeq (\Qp/\Zp)^d\oplus
+ \bigoplus_{i=1}^f\mathbf Z/p^{e_i}\mathbf Z,\qquad e_i\geq1.
+\]
+This decomposition exists because the $p$-primary group is cofinitely generated; no finiteness hypothesis is involved. With $r=\rank E(K)$ we have $d+f=s-r$.
+
+\begin{corollary}[Exact norm and growth]\label{cor:growth}
+For the same extensions as in Theorem~\ref{thm:main}, the corestriction on primary Tate--Shafarevich groups in each step $L_j/L_{j-1}$ is surjective, with kernel precisely $\Sha(E/L_j)[p]$. Consequently, noncanonically,
+\begin{equation}\label{eq:growth}
+ \Sha(E/L_j)[p^\infty]\simeq (\Qp/\Zp)^d\oplus
+ \bigoplus_{i=1}^f\mathbf Z/p^{e_i+j}\mathbf Z.
+\end{equation}
+In particular, the restriction from $K$ to $L_j$ has cokernel of order exactly $p^{jf}$ (and exponent dividing $p^j$).
+\end{corollary}
+\begin{proof}
+Put $F=L_{j-1}$ and $M=L_j$, and let $C$ be the trace kernel in $\operatorname{Res}_{M/F}E$. This is the degree-$p$ version of the preceding lattice construction, now over $F$. We first verify primary finiteness of $C$ without assuming it over $F$ or using a new auxiliary prime. In the proof of Corollary~\ref{cor:layers}, form the modules $V_b$ of lengths $1\leq b\leq p$ for $M/F$. All the local conditions match the ones used there: the primes above $S$ split, the unique ramified prime has residual Frobenius $-I$, and other primes are unramified and good. The corresponding groups $D_b^{F}$ inject into $D_p^{F}$ via multiplication by $t^{p-b}$, since the quotient module has a filtration by $E[p]$, which has no global invariants over $F$. Moreover $D_b^{F}$ contains the injected copy $t^{b-1}\Sel_p(E/F)$. Since restriction identifies $\Sel_p(E/F)$ with $\Sel_p(E/M)=D_p^{F}$, both of dimension $s$, these injections are isomorphisms onto their images of dimension $s$. In particular the inclusion from $b=1$ to $b=2$ induces an isomorphism. The same trace-kernel lattice and local Kummer calculation as above proves
+\[
+ C(F)=0,\qquad \Sha(C/F)[p^\infty]\simeq (\Fp)^s.
+\]
+The dual $C^t$ is isogenous to $C$, so its primary Tate--Shafarevich group is finite as well: an isogeny to $C$ has kernel on primary Sha killed by a fixed power of $p$, and that kernel is finite by finite descent. Also $C^t(F)$ has rank zero and no $p$-torsion, since over $M$ the variety $C^t$ is isomorphic to a product of $p-1$ copies of $E$ and $E(M)[p]=0$. Thus the global duality sequence for $C$ (\cite[Ch.~I, Remark 6.14(b) and Corollary 6.24]{milne}) yields
+\[
+ H^2(F,C)[p^\infty]=0,\qquad
+ H^1(F,C)[p^\infty]\twoheadrightarrow
+ \bigoplus_v H^1(F_v,C)[p^\infty].
+\]
+Only finiteness of the auxiliary $C$ and its dual at $p$ is used in this application of duality.
+
+The local trace on points for $\operatorname{Res}_{M/F}E\to E$ is surjective. At split primes it is a sum map. At the unique ramified prime the group $E(F_v)$ is $p$-divisible, because $E$ has good reduction, the residue characteristic is not $p$, and residual Frobenius is $-I$; the trace contains $pE(F_v)=E(F_v)$. At the remaining primes, if the extension does not split it is unramified of degree $p$ and of good reduction. The norm on the finite-field points is onto: for arithmetic Frobenius $f_v$ and a rational residue point $P$, choose $Q$ over the algebraic closure with $(1+f_v+\cdots+f_v^{p-1})Q=P$, possible since this sum is an isogeny by the Weil bounds. Then $(f_v^p-1)Q=(f_v-1)P=0$, so $Q$ is defined over the degree-$p$ residue extension. On the kernel of reduction, multiplication by $p$ is an automorphism, so the norm is surjective there as well.
+
+Apply cohomology to $0\to C\to\operatorname{Res}_{M/F}E\to E\to0$. Any primary Sha class of $E/F$ has a global primary lift to $H^1(M,E)$ because $H^2(F,C)[p^\infty]=0$. Its localizations are in the image of local $H^1(F_v,C)$ by exactness and vanish at almost all places. The displayed surjectivity of localization for $C$ allows subtracting a global primary $C$-class with these localizations. This gives a primary Sha lift over $M$ and proves surjectivity of corestriction. Similarly, any Sha class over $M$ killed by corestriction lifts to a global primary $C$-class; local trace surjectivity makes $H^1(F_v,C)\to H^1(F_v,\operatorname{Res}_{M/F}E)$ injective, so the lift is everywhere locally trivial. The kernel of $\Sha(C/F)[p^\infty]\to\Sha(E/M)[p^\infty]$ is precisely the connecting image of $E(F)/pE(F)$, since $E(M)=E(F)$ and local traces are onto. Therefore the kernel of corestriction has order $p^{s-r}$. It contains the restriction of $\Sha(E/F)[p]$, of the same order by mod-$p$ stability. This restriction is all of $\Sha(E/M)[p]$, proving the kernel statement.
+
+Quotienting a cofinitely generated primary group by its $p$-torsion decreases the exponent of each finite cyclic summand by one, dropping any summands of order $p$, and preserves its divisible corank. Here both the number of finite summands and the corank are unchanged in the step, by mod-$p$ and corank stability. Thus no summand drops, and the exponent multiset at $M$ is obtained by adding one to the exponent multiset at $F$. Induction gives \eqref{eq:growth}. For the final assertion, restriction is injective with finite cokernel, and maps the maximal divisible group onto the maximal divisible group (they have equal finite corank). Hence the order of its cokernel is the ratio of the finite quotients by the divisible subgroups, namely $p^{jf}$ by \eqref{eq:growth}. Its exponent bound was already proved in Theorem~\ref{thm:main}.
+\end{proof}
+This exact formula shows why relative control cannot force $d=0$: the same norm exact sequence and the same finite transfers are consistent with an arbitrary hypothetical divisible contribution to the base primary group. The new finite groups do not themselves give an upper bound on the number of such summands.
+
+\section{Novelty audit, limits and the remaining implication}
+\paragraph{Prior work.} The rank-one tame commutator calculation and the obstruction by local reciprocity are not new: see the announced converse \cite{oa} and particularly \cite[\S3.5, Lemma 3.9 and Proposition 3.10]{bt}. The latter treats anticyclotomic characters and a two-dimensional strict/relaxed obstruction matrix in its zero-localization case. Our proof uses their same corrected cup evaluation and commutator mechanism. The unrestricted ray-class character and the independent prescription of every symmetric entry, including the diagonals, remove the anticyclotomic sign restriction and allow arbitrary residual Selmer dimension. Derived heights and their Bockstein interpretation originate in work such as \cite{bd,mrorg}. Mazur--Rubin (with Larsen) established diophantine stability over cyclic prime-power extensions by vanishing of relative Selmer groups \cite{mr}; see also \cite{kmr}. Rank-zero Selmer stability in $p$-extensions has been studied by Pathak--Ray \cite{pr} and Beneish--Kundu--Ray \cite{bkr}; the structure of Mordell--Weil modules in extensions is studied by Vavasour--Wuthrich \cite{vw}. Keliher--Park \cite{kp} study distributions of twist Selmer ranks, with additional analytic assumptions. A recent preprint of Graham \cite{graham} studies primary Tate--Shafarevich groups and their invariant parts in cyclic extensions in analytic rank zero. Jaswal's recent preprint \cite{jaswal} treats tame theta elements and derived heights for rank-two CM curves. Kim \cite{kim} develops a criterion based on derived Heegner points for primary finiteness in arbitrary rank. These are substantial precedents. In the sources examined, we did not locate the single-prime matrix prescription combined with exact mod-$p$ Selmer stability for a potentially nonzero base group, the finite primary transfer \eqref{eq:transfer}, and the exact growth formula \eqref{eq:growth} without a base finiteness assumption. This is a provisional literature comparison, not a priority or publishability claim.
+
+\paragraph{Critical checks.} The restriction independence is valid only because of the scalar and absolute irreducibility (Lemma~\ref{lem:ind}); the passage to higher cyclotomic level preserves the joint image for an explicit reason. The cup primitive is justified by killing the $S$-class group, not just by the global Brauer reciprocity law. The ray-class extension is genuine and finite; no limiting formal character is used. The diagonal correction depends on $2$ being invertible, and a nonsingular anticyclotomic form on a large same-sign subspace cannot be obtained by this calculation. Finally, mod-$p$ stability alone does not force equality of the full primary Selmer groups: Lemma~\ref{lem:module} gives only a relative finite bound, while the separate cyclotomic-lattice argument is needed for \eqref{eq:transfer}.
+
+\paragraph{What is not proved.} If $r=\rank E(K)$, the base group has
+\[
+ \cork\Sel_{p^\infty}(E/K)=r+d_p,\qquad
+ d_p=\cork\Sha(E/K)[p^\infty].
+\]
+The theorem does not bound $d_p$ by zero. In fact its relative corank equality would also hold if $d_p>0$. Divisibility under multiplication by $p$ does not imply liftability through a tame character: Proposition~\ref{prop:lift} can obstruct all finite-level classes, including Mordell--Weil classes. It cannot distinguish the latter from a hypothetical divisible Sha contribution by itself. Nor does the theorem control the set of $p$ for which $\Sha(E/K)[p]\neq0$. For a fixed $p$, the transferred finite group records the whole mod-$p$ Selmer dimension, including any finite Sha contribution. In particular a universal bound $s\leq r$ at all primes in the residual-image range would be false for curves with nontrivial finite $\Sha[p]$.
+
+\paragraph{Next arithmetic target.} Over $\mathbf Q$, the nontrivial factors $B_j$ have $L$-functions given by products of twists of $E$ by characters of exact order $p^j$. Equation \eqref{eq:transfer} places a finite, explicitly determined primary group on a rank-zero variety even when the base finiteness is unknown. An analytic comparison would need an independent upper bound on the corresponding normalized special-value valuations, with the necessary local and isogeny factors included. At one level such a bound cannot discard finite Sha. To exclude divisible Sha via depth, one would need a genuinely integral, higher-descent analogue encoding $\Sel_{p^n}(E/K)$ and a comparison bound $nr+O(1)$ as $n\to\infty$, with the constant independent of unknown divisible Sha. More explicitly, if $d_p=\cork\Sha(E/K)[p^\infty]$, finite descent gives
+\[
+ \log_p\#\Sel_{p^n}(E/K)=n(r+d_p)+O_{E,K,p}(1),
+\]
+so an independent bound of the form $nr+C_{E,K,p}$ for every $n$ would suffice for the vertical problem. To exclude infinite prime support one needs a further prime-uniform argument: $\dim_{\Fp}\Sel_p(E/K)=r$ for all sufficiently large $p$. Neither follows from the relative growth formula. In particular, taking ever larger cyclic degree in \eqref{eq:growth} changes the exponents of the finite summands but does not amplify the unknown divisible corank. The present proof prescribes mod-$p$ obstructions, not those integral bounds. Neither the usual rank-zero formula for $B_j$ (which would require appropriate analytic and integral input) nor the announced low-corank converse for elliptic curves over $\mathbf Q$ gives the missing bound for $E$. Exceptional and CM primes outside our residual hypotheses, and the full problem over arbitrary number fields, remain open.
+
+\paragraph{AI assistance and review status.} This note was developed in a regular ChatGPT conversation with substantial AI assistance (GPT-6.2). The model generated the mathematical argument, adversarial checks, literature comparison and manuscript text under the user's direction. No separate agents, external submissions, posting, or contacts were used. The paper has not been independently refereed or formally verified. The earlier local-excess research note is not superseded or reissued here. The present claims are limited to the stated hypotheses and should be independently checked before any dissemination.
+
+{\small\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{mathdb} MathDB, \emph{Finiteness of the Tate--Shafarevich group of an elliptic curve}, problem 355259. \url{https://mathdb.com/p/355259/shafarevich-tate-finiteness-conjecture-for-elliptic-curves}.
+\bibitem{oa} OpenAI, \emph{The Selmer converse for elliptic curves at every prime}, announced preprint, 7 October 2026, \url{https://github.com/openai/math/tree/main/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026}.
+\bibitem{bt} A. Burungale and Y. Tian, \emph{Notes on the $p$-converse to the Gross--Zagier and Kolyvagin theorem for odd $p$, as announced by OpenAI}, 5 December 2026, \href{https://arxiv.org/abs/2612.09147}{arXiv:2612.09147v1}.
+\bibitem{bd} M. Bertolini and H. Darmon, \emph{Derived $p$-adic heights}, American Journal of Mathematics \textbf{117} (1995), 1517--1554.
+\bibitem{mrorg} B. Mazur and K. Rubin, \emph{Organizing the arithmetic of elliptic curves}, Advances in Mathematics \textbf{198} (2005), 504--546.
+\bibitem{mr} B. Mazur and K. Rubin, with M. Larsen, \emph{Diophantine stability}, \href{https://arxiv.org/abs/1503.04642}{arXiv:1503.04642}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin, \emph{Disparity in Selmer ranks of quadratic twists of elliptic curves}, Annals of Mathematics \textbf{178} (2013), 287--320.
+\bibitem{pr} S. Pathak and A. Ray, \emph{Selmer stability for elliptic curves in Galois $\ell$-extensions}, \href{https://arxiv.org/abs/2504.15945}{arXiv:2504.15945}, Math. Nachr. \textbf{299} (2026), 343--366.
+\bibitem{bkr} L. Beneish, D. Kundu and A. Ray, \emph{Rank jumps and growth of Shafarevich--Tate groups for elliptic curves in $\mathbf Z/p\mathbf Z$-extensions}, Journal of the Australian Mathematical Society \textbf{116} (2024), 1--38.
+\bibitem{vw} T. Vavasour and C. Wuthrich, \emph{Mordell--Weil group as Galois modules}, \href{https://arxiv.org/abs/2306.13365}{arXiv:2306.13365} (2023).
+\bibitem{kp} D. Keliher and S. W. Park, \emph{Distribution of Selmer ranks in prime cyclic extensions}, \href{https://arxiv.org/abs/2607.01126}{arXiv:2607.01126} (2026).
+\bibitem{graham} P. Graham, \emph{The $p$-primary Tate--Shafarevich groups of elliptic curves in cyclic extensions and their invariant parts}, preprint, 1 December 2026, \url{https://hexagonmath.org/2612.00109v2}.
+\bibitem{jaswal} M. Jaswal, \emph{Tame theta elements and the Tate--Shafarevich group of congruent number curves of rank two}, preprint, 9 December 2026, \href{https://doi.org/10.5281/zenodo.24993588}{doi:10.5281/zenodo.24993588}.
+\bibitem{kim} C.-H. Kim, \emph{On the arithmetic of Tate--Shafarevich groups via Kolyvagin's conjecture}, 24 October 2026, \href{https://arxiv.org/abs/2609.15328}{arXiv:2609.15328v2}.
+\bibitem{milne} J. S. Milne, \emph{Arithmetic Duality Theorems}, second edition, BookSurge, 2006.
+\bibitem{serre} J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Inventiones Mathematicae \textbf{15} (1972), 259--331.
+\end{thebibliography}}
+\end{document}
