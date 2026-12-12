@@ -1,5 +1,7 @@
 # Tate–Shafarevich
 
+**Local and global obstructions to simultaneous norms.** Even when each labelled local condition has a solution, global duality can return the original Tate–Shafarevich obstruction. The paper explains why varying ramification in that construction cannot prove finiteness. [Read the PDF (16 pages)](sha_local_global_norm_obstruction.pdf) · [LaTeX](sha_local_global_norm_obstruction.tex).
+
 **Deep division in a fixed trace kernel.** The paper computes the classes admitting simultaneous zero norms of a deep root under explicit image hypotheses. Divisibility in the original group alone does not imply this lifting condition. [Read the PDF (15 pages)](sha_fixed_kernel_norms.pdf) · [LaTeX](sha_fixed_kernel_norms.tex).
 
 **Common-level Selmer transfer and duality.** The paper compares two selections in a common extension and computes the effect of partial ramification. It explains why the resulting pairings alone do not distinguish rational points from divisible classes. [Read the PDF (24 pages)](sha_common_level_duality.pdf) · [LaTeX](sha_common_level_duality.tex).
