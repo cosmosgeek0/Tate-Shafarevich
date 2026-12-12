@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Persistent local excess in prime-power Selmer groups},pdfsubject={Tate--Shafarevich groups and Chebotarev density}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm{d}}
+\title{Persistent local excess in prime-power Selmer groups:\\ an audited density criterion for all primes}
+\author{\small\texttt{admin@cosmosgeek.org} \quad\small\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 --- revised research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit and extend a finite-level Chebotarev law for strict inclusion between the local images of prime-power Selmer groups and global Mordell--Weil groups. For odd primes with full Galois image, the original exact law for nonfree Selmer modules, density bounds and sharp finite-level witnesses survive. The principal extension removes the Galois-image hypothesis from the vertical finiteness criterion, using rational evaluation with endomorphisms, Faltings's semisimplicity and Bogomolov's homotheties. For any elliptic curve over any number field and any prime, the local-excess densities converge to zero exactly when the corresponding primary Tate--Shafarevich group is finite. A non-Mordell--Weil pro-Selmer class has arbitrarily large relative order on positive-density sets of reductions. For an open matrix image we also give an explicit fixed-depth positive threshold independent of unknown Sha invariants. These are detection results, not a new unconditional case of finiteness. We give the exact scope of horizontal estimates and identify substantial precedents in Kummer theory and the support problem; publication priority is not established.
+\end{abstract}
+\noindent\textbf{Keywords.} Tate--Shafarevich group, Selmer group, Chebotarev density, divisible subgroup.\\
+\textbf{MSC 2020.} 11G05, 11G40, 11R45.
+
+\section{Problem and notation}
+The MathDB problem \#355259, registered as JSP-001043 \cite{mathdb,jsp}, asks whether $\Sha(E/K)$ is finite for every elliptic curve over every number field. Here $\Sha(E/K)$ is the kernel of $H^1(K,E)\to\prod_v H^1(K_v,E)$, with continuous Galois cohomology of geometric points. Finiteness requires both finite primary groups and vanishing of all but finitely many of them. The classical analytic-rank-zero and analytic-rank-one results over $\Q$ arise from Gross--Zagier and Kolyvagin \cite{gz,kol}; the higher-rank problem is not settled. Iwasawa-theoretic algorithms provide substantial partial primary results \cite{sw}. Recent work on rank-two CM curves \cite{banwait,cx} addresses particular primes, not the unrestricted conjecture. Kim \cite{kim} gives an arbitrary-rank criterion using derived Heegner points under specified hypotheses over $\Q$; it is discussed in Section~\ref{sec:scope}.
+
+Fix $K,E$, an odd prime $p$, and assume in Sections 2--5, except where specified,
+\begin{equation}\label{eq:surj}
+\rho_{E,p^\infty}(G_K)=\GL_2(\Z_p).
+\end{equation}
+Set $r=\operatorname{rank} E(K)$, $R_n=\Z/p^n\Z$, $V_n=E[p^n]$, $G_n=\GL_2(R_n)$, and
+\[
+ C_n=\Sel^{(p^n)}(E/K),\qquad B_n=E(K)/p^nE(K),\qquad
+ D=\Sha(E/K)[p^\infty],\quad D_n=D[p^n].
+\]
+The Kummer exact sequence is
+\begin{equation}\label{eq:kummer}
+ 0\longrightarrow B_n\longrightarrow C_n\longrightarrow D_n\longrightarrow0.
+\end{equation}
+We identify $B_n$ with its Kummer image. The groups $C_n$ are finite: the local conditions force classes to be unramified away from a finite set containing the bad places and places above $p$, and cohomology of the finite module with this restricted ramification is finite. This is the usual finite Selmer group theorem. Surjectivity in \eqref{eq:surj} implies $E(K)[p]=0$, hence $B_n\simeq R_n^r$ by Mordell--Weil.
+
+A place called good below is a finite place of good reduction not above $p$. Define the finite group $Q_{v,n}=E(K_v)/p^nE(K_v)$. Kummer injectivity identifies the localized classes in $C_n$ with elements of $Q_{v,n}$. Write
+\[
+ W_n=\{v\text{ good}:\loc_v(C_n)\ne\loc_v(B_n)\},\qquad
+ \delta_n=\operatorname{dens}(W_n).
+\]
+Density means natural density among prime ideals of $K$ ordered by absolute norm. All finite exclusions are immaterial. The induced homomorphism $D_n\to Q_{v,n}/\loc_v(B_n)$ is well defined; $W_n$ is precisely its nonvanishing set. No local torsor obstruction in $H^1(K_v,E)$ is asserted: all classes of $D_n$ are locally trivial in that group.
+
+\section{A finite-level evaluation lemma}
+The following is a prime-power version of the standard Chebotarev selection mechanism. At exponent $p$, the evaluation isomorphism and distribution of localization ranks appear in Klagsbrun--Mazur--Rubin \cite[Props.~9.3--9.4]{kmr}; see also Mazur--Rubin \cite[\S3.6]{mr}. The point here is to allow arbitrary finite $R_n$-modules, including those with summands of smaller exponent.
+
+\begin{lemma}[Full evaluation]\label{lem:eval}
+Suppose $\rho_{E,p^n}$ is surjective and $p$ is odd. Let $C\subset H^1(K,V_n)$ be a finite $R_n$-submodule. Put $H=\ker(\rho_{E,p^n})$. Restriction and evaluation give a surjection
+\[
+ H\longrightarrow \Hom_{R_n}(C,V_n),\qquad
+ h\longmapsto(c\mapsto c(h)).
+\]
+There is a choice of cocycle representatives additive in $c\in C$ for which the joint map on $G_K$ has image the full semidirect product $\Hom_{R_n}(C,V_n)\rtimes G_n$.
+\end{lemma}
+\begin{proof}
+Write $R=R_n$, $V=V_n$. The notation $c(h)$ for $h\in H$ is independent of the representative because $H$ acts trivially on $V$. The central scalar $z=-I\in G_n$ gives $H^1(G_n,V)=0$: if $u$ is a cocycle, comparing $u(zg)$ and $u(gz)$ gives
+\[
+ (z-1)u(g)=(g-1)u(z).
+\]
+Since $z-1=-2I$ is invertible, $u$ is a coboundary. Inflation--restriction thus makes restriction to $H$ injective on $H^1(K,V)$.
+
+Let $U_0=\Hom_R(C,R)$. The evaluation image $W\subset U_0^2$ is an additive subgroup, hence an $R$-submodule. Conjugation of $H$ by $G_K$ shows that $W$ is stable under $G_n$ acting on the two coordinates: for any cocycle, $c(\gamma h\gamma^{-1})=\rho(\gamma)c(h)$. The matrices $I+e_{12}$ and $I+e_{21}$ in $G_n$, subtracting $I$, give stability under the two off-diagonal matrix units, and their products give both diagonal units. Consequently $W=U\times U$ for a submodule $U\subset U_0$ (project to each coordinate and interchange the coordinates using the matrix units).
+
+For any finite $R$-module, the dual $\Hom_R(-,R)$ is the ordinary finite character dual, upon identifying $R$ with $(\Q/\Z)[p^n]$. In particular it separates points, is exact on finite modules of exponent dividing $p^n$, and gives biduality. These facts also follow by cyclic decomposition and extension of characters into $\Q/\Z$. If $U\ne U_0$, a nonzero element $c\in C$ annihilates $U$, by biduality and dualizing the proper quotient $U_0/U$. Then $c|_H=0$, contradicting injectivity of restriction. This proves surjectivity.
+
+For the second assertion, decompose $C$ into cyclic summands. For a generator $c$ of order $p^b$ ($b\le n$), choose a cocycle taking values in $V_n[p^b]=E[p^b]$. Such a choice exists: multiplication by $p^b$ on $V_n$ factors through $E[p^{n-b}]$, and the map $H^1(K,E[p^{n-b}])\to H^1(K,V_n)$ induced by inclusion is injective because $E[p^b](K)=0$. The exact sequence $0\to E[p^b]\to V_n\xrightarrow{p^b}E[p^{n-b}]\to0$ therefore implies that $c$ comes from $H^1(K,E[p^b])$. For $b=n$ this assertion is immediate. Extend the chosen cocycles linearly across the cyclic summands to a representative $z_c$ for every $c$. This is well defined since each chosen cocycle is killed by the order of its generator. Now $f_\sigma(c)=z_c(\sigma)$ is $R$-linear in $c$ and $f_{\sigma\tau}=f_\sigma+\rho(\sigma)f_\tau$. Thus $(f_\sigma,\rho(\sigma))$ is a continuous homomorphism to the indicated semidirect product. It surjects onto $G_n$ and contains the entire translation kernel by the first assertion, so it is surjective. Its kernel cuts out a finite Galois extension.
+\end{proof}
+
+\begin{lemma}[Local quotient]\label{lem:local}
+At a good place $v$ with Frobenius $g$ on $V_n$, evaluation of unramified cocycles identifies the Kummer image with $Q_g=V_n/(g-I)V_n$. This is canonically the unramified cohomology group, up to the choice of Frobenius and basis.
+\end{lemma}
+\begin{proof}
+Good reduction implies unramified action on $V_n$. Reduction identifies $E(K_v)/p^nE(K_v)$ with $E(k_v)/p^nE(k_v)$ because the kernel of reduction is pro-residue-characteristic and multiplication by $p$ is invertible on it. Division of a point by $p^n$ over the maximal unramified extension is possible by divisibility over the algebraic closure of the residue field and Hensel lifting. Thus the Kummer image is unramified. Evaluation at arithmetic Frobenius identifies unramified cohomology with the cokernel $Q_g$. The finite Kummer image has size $|E(k_v)[p^n]|=|\ker(g-I)|=|Q_g|$, proving equality.
+\end{proof}
+
+\section{Exact densities at finite level}
+\begin{theorem}[Local-excess law]\label{thm:law}
+Write $D_n\simeq\bigoplus_{i=1}^{s} \Z/p^{b_i}\Z$, where $1\le b_i\le n$ and $s=\dim_{\F_p}D[p]$. For $g\in G_n$ put $Q_g=V_n/(g-I)V_n$. For independent uniform $x_1,\ldots,x_r\in Q_g$ let $H_x=\langle x_1,\ldots,x_r\rangle$. Then $W_n$ has natural density
+\begin{equation}\label{eq:exact}
+ \delta_n=\frac1{|G_n|}\sum_{g\in G_n}\E_x\left[
+ 1-\prod_{i=1}^s\frac{|p^{n-b_i}Q_g\cap H_x|}{|p^{n-b_i}Q_g|}\right].
+\end{equation}
+An empty product is $1$. The theorem needs only surjectivity at level $n$.
+\end{theorem}
+\begin{proof}
+The injection $B_n\simeq R_n^r\hookrightarrow C_n$ splits as a map of $R_n$-modules: the coordinate homomorphisms from $B_n$ to $R_n$ extend to $C_n$ by exactness of the finite character dual. Fix a splitting of \eqref{eq:kummer}. Apply Lemma~\ref{lem:eval} to $C_n$. For a fixed $g$, Chebotarev counts uniformly the translations $f\in\Hom_{R_n}(C_n,V_n)$. More precisely, for any conjugation-invariant property of the localized images, its density is the proportion of elements of the finite semidirect product satisfying the property. It is legitimate to average over individual $g$ within that count; changing a Frobenius representative acts by an isomorphism on the local target and does not change the property.
+
+Under the splitting of $C_n$, a uniform $f$ assigns independent uniform vectors of $V_n$ to the free generators of $B_n$. Their images in $Q_g$ are uniform. For each generator of order $p^{b_i}$ of the chosen complement, the vector is instead uniform in $V_n[p^{b_i}]=p^{n-b_i}V_n$. Its image is uniform in $p^{n-b_i}Q_g$. The images remain independent. By Lemma~\ref{lem:local}, local excess fails exactly when all the latter vectors belong to $H_x$. Multiplying their probabilities and averaging proves \eqref{eq:exact}. In particular, the formula does not incorrectly assume that $\Hom(C_n,V_n)\to\Hom(C_n,Q_g)$ is onto when $C_n$ is nonfree.
+\end{proof}
+
+\begin{corollary}[Sharp split-prime witnesses]\label{cor:witness}
+Let $P_n$ be the set of good places with $g=I$ on $V_n$ and $\loc_v(B_n)=0$, and $Z_n$ its subset with $\loc_v(C_n)=0$. Then
+\[
+ \operatorname{dens}(P_n)=\frac{p^{-2nr}}{|G_n|},\qquad
+ \frac{\operatorname{dens}(Z_n)}{\operatorname{dens}(P_n)}=|D_n|^{-2}.
+\]
+For $t$ distinct primes selected from $P_n$, the relative density of ordered $t$-tuples at which the combined map from $D_n$ is injective equals
+\begin{equation}\label{eq:tuple}
+ \begin{cases}
+ \displaystyle\prod_{j=0}^{s-1}(1-p^{j-2t}),&2t\ge s,\\
+ 0,&2t<s.
+ \end{cases}
+\end{equation}
+In particular the minimum number of good places needed for any injective relative localization map at level $n$ is $\lceil s/2\rceil$.
+\end{corollary}
+\begin{proof}
+For $g=I$, $Q_g=V_n$. The free Mordell--Weil generators all vanish with probability $p^{-2nr}$. Given this event, evaluation on $D_n$ is uniform in $\Hom_{R_n}(D_n,V_n)$, whose order is $|D_n|^2$. This gives the density ratio. The restriction of a uniform homomorphism to $D_n[p]$ is uniform in $\Hom_{\F_p}(D_n[p],V_n[p])$: on a generator of order $p^b$ the image is $p^{n-b}$ times a uniform vector modulo $p^b$, and its $p^{b-1}$ multiple is uniform in $V_n[p]$. A map is injective exactly when its restriction to the $p$-torsion is injective. Thus for $t$ places the required proportion is the probability that a uniform $2t$ by $s$ matrix over $\F_p$ has independent columns, giving \eqref{eq:tuple}. Tuple density is counted by all distinct ordered tuples of norms at most $X$, then $X\to\infty$; repeated primes are negligible and the Chebotarev counts multiply. Finally each good-place local quotient is generated by at most two elements, as is any quotient of it. Its $p$-torsion has dimension at most two. Hence no smaller tuple can inject $D_n[p]$, whether split or not. The empty tuple suffices if $s=0$.
+\end{proof}
+
+\section{The vertical dichotomy}
+We use the elementary structure of primary torsion groups. Since $D[p]$ is finite, there is a (noncanonical) splitting
+\begin{equation}\label{eq:structure}
+ D\simeq(\Q_p/\Z_p)^d\oplus F_0,
+\end{equation}
+where $F_0$ is a finite abelian $p$-group. Its quotient by the divisible summand is canonical; write $p^a$ for the exponent of $F_0$ ($a=0$ if $F_0=0$). For completeness, dualize $D$ by continuous characters into $\Q_p/\Z_p$, using $D$ with discrete topology. The resulting compact $\Z_p$-module $X$ is the inverse limit of the finite duals of $D[p^m]$. Character extension gives $X/pX\simeq D[p]^\vee$. Lifts of a basis of this finite quotient generate $X$: repeatedly subtract a linear combination modulo $p$, divide the remainder by $p$, and iterate. The error lies in $p^m X$, which tends to zero on every finite quotient, so the $p$-adic coefficients converge and the span is closed. The structure theorem for finitely generated $\Z_p$-modules and character biduality give \eqref{eq:structure}. In particular $d=0$ is equivalent to finiteness of $D$.
+
+Let $S=\varprojlim_n C_n$, with transition maps induced by multiplication by $p$ on the torsion coefficients. On $B_n$ these maps are reduction, and on $D_n$ they are multiplication by $p$. Passing to inverse limits of \eqref{eq:kummer} gives
+\begin{equation}\label{eq:lim}
+ 0\longrightarrow E(K)\otimes\Z_p\longrightarrow S\longrightarrow T_pD\longrightarrow0,
+ \qquad T_pD\simeq\Z_p^d.
+\end{equation}
+Exactness on the right can also be seen by choosing lifts of a compatible sequence in $D_n$ one level at a time, correcting each by a lift in $B_{n+1}$ of the discrepancy in $B_n$. The identification at left follows from finite generation and absence of rational $p$-torsion. The image $C_n^{\rm lift}$ of $S$ in $C_n$ is exactly the inverse image of $D_{\rm div}[p^n]$ under \eqref{eq:kummer}: every element of $D_{\rm div}[p^n]$ lifts to a compatible sequence and the projection onto $B_n$ is surjective. Here $D_{\rm div}$ is the divisible subgroup of $D$. Thus $C_n^{\rm lift}$ is free of rank $r+d$ over $R_n$ (the quotient and submodule are free).
+
+At a good place put $A_v=E(k_v)[p^\infty]$, a finite group of exponent $p^{e_v}$ ($e_v=0$ for the trivial group). The inverse limit of $Q_{v,n}$ is $A_v$ by reduction, and localization of $S$ induces a map to this group. Define
+\[
+ W_\infty=\{v\text{ good}:\loc_v(S)\ne\loc_v(E(K)\otimes\Z_p)\text{ in }A_v\}.
+\]
+
+\begin{lemma}[Transition control]\label{lem:transition}
+For $n>a$, at every good place with $e_v\le n-a$, the indicator functions of $W_n$ and $W_\infty$ agree.
+\end{lemma}
+\begin{proof}
+For $n\ge e_v$, $Q_{v,n}$ is identified with $A_v$. Under this identification the image of $C_n^{\rm lift}$ equals the image of $S$, and the Mordell--Weil images also agree. If $F_0=0$, every class in $C_n$ is liftable and the assertion follows. Otherwise choose the finite complement $F_0$ in \eqref{eq:structure}. Any class of $C_n$ is a sum of a class of $C_n^{\rm lift}$ and the image of a representative from $C_a$ of its finite-component class. This uses the inclusion $E[p^a]\hookrightarrow E[p^n]$ on cohomology, which is the identity on the corresponding Sha classes. By the Kummer definition, its effect on local point representatives is
+\[
+  E(K_v)/p^a E(K_v)\longrightarrow E(K_v)/p^n E(K_v),\qquad P\longmapsto p^{n-a}P.
+\]
+Indeed, a $p^a$-division point of $P$ is a $p^n$-division point of $p^{n-a}P$. If $n-a\ge e_v$, the latter map vanishes on the $p$-primary local group. This proves the assertion. The inclusion maps here must not be confused with the multiplication-by-$p$ inverse-limit transitions.
+\end{proof}
+
+\begin{lemma}[A uniform determinant tail]\label{lem:tail}
+For every $m\ge1$, the set of good places with $|A_v|\ge p^m$ has natural density at most $(1-p^{-1})^{-2}p^{-m}$.
+\end{lemma}
+\begin{proof}
+For arithmetic Frobenius $g$ on $T_pE$, the fixed subgroup of $(\Q_p/\Z_p)^2$ under $g$ is $A_v$. Finiteness of $A_v$ implies $\det(I-g)\ne0$; Smith normal form gives $|A_v|=p^{v_p(\det(I-g))}$. Thus the density in question is the proportion of matrices in $\GL_2(R_m)$ satisfying $\det(I-g)=0$ in $R_m$, by \eqref{eq:surj} and Chebotarev.
+
+First count arbitrary matrices $M$ uniformly in $M_2(R_m)$. If the minimum of the valuations of the first-row entries is $k<m$, this has probability $(1-p^{-2})p^{-2k}$, and the determinant vanishes modulo $p^m$ with conditional probability $p^{-(m-k)}$. The determinant is a linear combination of the second-row entries with a coefficient of valuation $k$. The zero first row has probability $p^{-2m}$. Therefore
+\[
+ \Pr(\det M=0\bmod p^m)
+ = (1+p^{-1})p^{-m}-p^{-2m-1}.
+\]
+Apply this with $M=I-g$ for uniformly distributed matrices $g$, then condition on $g$ being invertible. Since the proportion of invertible matrices is $(1-p^{-1})(1-p^{-2})$, the asserted upper bound follows.
+\end{proof}
+
+\begin{theorem}[Vertical density dichotomy]\label{thm:vertical}
+The set $W_\infty$ has a natural density $\delta_\infty$, and for $n>a$,
+\begin{equation}\label{eq:error}
+ |\delta_n-\delta_\infty|\le (1-p^{-1})^{-2}p^{-(n-a+1)}.
+\end{equation}
+If $d=0$, $\delta_\infty=0$. If $d>0$, both $\delta_\infty$ and every $\delta_n$ are at least
+\begin{equation}\label{eq:lower}
+ \alpha_p\,p^{-r}(1-p^{-d}),\qquad
+ \alpha_p=\frac{p^2-p-1}{p(p-1)^2}.
+\end{equation}
+Consequently $D$ is finite if and only if $\lim_n\delta_n=0$. In fact, a single $\delta_n<\alpha_p p^{-r}(1-p^{-1})$ suffices to certify finiteness.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:transition}, $W_n\triangle W_\infty$ is contained in $\{v:e_v\ge n-a+1\}$, which is contained in $\{v: |A_v|\ge p^{n-a+1}\}$. Lemma~\ref{lem:tail} bounds its upper density. Each $W_n$ has a density by Theorem~\ref{thm:law}; their densities form a Cauchy sequence because the same tail controls differences of two sufficiently deep levels. Upper and lower densities of $W_\infty$ differ by at most twice the tail bound for any $n>a$, hence coincide and satisfy \eqref{eq:error}. If $d=0$, \eqref{eq:lim} says $S=E(K)\otimes\Z_p$, giving the first case.
+
+If $d>0$, use $C_1^{\rm lift}$ in place of $C_1$ in Lemma~\ref{lem:eval}. This is a vector space of dimension $r+d$ with the Mordell--Weil subspace of dimension $r$. Consider Frobenius elements in $\GL_2(\F_p)$ with one-dimensional cokernel of $g-I$. Their proportion is $\alpha_p$: there are $p-2$ conjugacy classes with distinct eigenvalues $1,u$ ($u\ne0,1$), each of size $p(p+1)$, and one nonidentity unipotent class of size $p^2-1$. Divide their total by $|\GL_2(\F_p)|=p(p-1)^2(p+1)$. Conditional on such a Frobenius, the localization of $C_1^{\rm lift}$ is uniform in the linear maps to the one-dimensional local target (by the lemma and the surjective projection onto the cokernel). The probability that all $r$ Mordell--Weil generators vanish but some of the $d$ additional generators do not is $p^{-r}(1-p^{-d})$. This event at level one implies local excess for every $C_n$: lift the detecting class to $S$ and reduce any proposed Mordell--Weil representative modulo $p$ to get a contradiction. It also implies excess in $A_v$, and hence in $W_\infty$. Chebotarev gives \eqref{eq:lower}. The final assertion follows since $d\ge1$ implies $1-p^{-d}\ge1-p^{-1}$.
+\end{proof}
+
+\section{Horizontal bounds and the fixed-place obstruction}
+The previous theorem detects, but does not annihilate, the divisible group. We now give a uniform bound that explains why simply summing such densities cannot control prime support in positive rank.
+
+\begin{theorem}[Horizontal sparsity]\label{thm:horizontal}
+Assume $\rho_{E,p}$ is surjective (higher-level surjectivity is not needed for this theorem). Let $s_p=\dim_{\F_p}\Sha(E/K)[p]$ and $\beta_p=1/|\GL_2(\F_p)|$. The exact level-one density is
+\begin{align}\label{eq:levelone}
+ \delta_1={}&\alpha_p p^{-r}(1-p^{-s_p})\\[-1mm]
+ &+\beta_p p^{-2r}\left(1-p^{-2s_p}
+       +(p+1)(p^r-1)(1-p^{-s_p})\right).\notag
+\end{align}
+Moreover, for $W^*=\bigcup_{n\ge1} W_n$, its upper natural density is bounded by
+\begin{equation}\label{eq:uniform}
+ \overline{\operatorname{dens}}(W^*)\le
+ \alpha_p p^{-r}+\beta_p p^{-2r}\bigl(1+(p+1)(p^r-1)\bigr)
+ \le 3p^{-(r+1)}.
+\end{equation}
+For a fixed non-CM curve and $r\ge1$, the sum over all sufficiently large $p$ of these upper bounds converges. In contrast, for any fixed non-CM curve, $p^{r+1}\delta_1=0$ when $s_p=0$, and along primes with $s_p>0$ one has $p^{r+1}\delta_1=1+O(1/p)$, uniformly in $s_p$.
+\end{theorem}
+\begin{proof}
+For $n=1$, the possible dimensions of $Q_g$ are $0,1,2$; dimensions $1$ and $2$ have proportions $\alpha_p$ and $\beta_p$, respectively, the latter only for $g=I$. In dimension one, the event requires the $r$ Mordell--Weil vectors to be zero and at least one of the $s_p$ vectors of the complement to be nonzero. In dimension two the Mordell--Weil vectors span dimension zero with probability $p^{-2r}$ and dimension one with probability $p^{-2r}(p+1)(p^r-1)$: a nonzero tuple on a given line has $p^r-1$ choices and the line is unique. Dimension two cannot give excess. The remaining $s_p$ vectors are independent uniform, so the probability of containment in a given subspace of codimension $j$ is $p^{-js_p}$. This proves \eqref{eq:levelone}.
+
+If the Mordell--Weil image surjects onto $Q_{v,1}=A_v/pA_v$, the subgroup generated by the global points in $A_v$ is all of $A_v$ (finite-module Nakayama, or iteration of multiplication by $p$). Hence the Mordell--Weil image surjects onto every $Q_{v,n}$, ruling out $v\in W^*$. The set where it does not surject has a finite-level Chebotarev density, given by \eqref{eq:levelone} with both factors $1-p^{-js_p}$ replaced by $1$. This proves the first bound of \eqref{eq:uniform}, without making a countable additivity assumption for natural densities. For $p\ge3$, $\alpha_p\le 2/p$ and $\beta_p\le 2/p^4$; also $p^{-2r}(1+(p+1)(p^r-1))\le(p+1)p^{-r}$. Thus the second term is at most $p^{-(r+1)}$, proving the stated bound.
+
+By Serre's open image theorem \cite{serre}, for fixed non-CM $E/K$, \eqref{eq:surj} holds at all sufficiently large primes. If $r\ge1$, $\sum_p p^{-(r+1)}$ converges. For the scaled density, $p\alpha_p=1+O(p^{-1})$; the second term of \eqref{eq:levelone} multiplied by $p^{r+1}$ is $O(p^{-2})$ using the preceding estimates. When $s_p\ge1$, $1-p^{-s_p}=1+O(p^{-1})$ uniformly. The vanishing case is immediate from \eqref{eq:levelone}.
+\end{proof}
+
+\begin{corollary}[No fixed set of auxiliary places at all depths]\label{cor:fixed}
+Without any large-image hypothesis, let $x\in D[p^b]$ be nonzero and let $T$ be a finite set of good places. At every level $n\ge b+\max_{v\in T}e_v$, the image of $x$ in $\prod_{v\in T}Q_{v,n}/\loc_v(B_n)$ is zero. In particular no fixed such $T$ gives injective relative maps at every level when $D\ne0$.
+\end{corollary}
+\begin{proof}
+Lift $x$ to $C_b$ and use inclusion of torsion coefficients to lift it to $C_n$. The local point representing the inclusion is multiplied by $p^{n-b}$, as in Lemma~\ref{lem:transition}, and hence vanishes at all the indicated places. Changing the lift changes the image only by a Mordell--Weil class. Since $x$ remains nonzero in $D_n$, the asserted injectivity fails. In particular if $b=1$, detection of $x$ at level $n$ requires some place with $e_v\ge n$, so $|E(k_v)|\ge p^n$. The Hasse bound implies $\mathrm{N}v\ge (p^{n/2}-1)^2$ at that place.
+\end{proof}
+
+\section{Removing the image hypothesis from the vertical criterion}\label{sec:general}
+In this section $p$ is any prime, $E/K$ is arbitrary, and no assumption on the image of $\rho_{E,p^\infty}$ is imposed. Retain $D$, $D_n$, $C_n$, $B_n$, $A_v$, $e_v$, $W_n$, and $W_\infty$ from the preceding sections. Put
+\[
+ T=T_pE,\quad V=T\otimes_{\Z_p}\Q_p,\quad
+ G=\rho_{E,p^\infty}(G_K),\quad H=\ker\rho_{E,p^\infty},
+ \quad M=E(K)\otimes_{\Z}\Z_p.
+\]
+Here $M$ is the $p$-adic completion, including rational $p$-power torsion. In particular, $B_n$ need not be free. The local quotient lemma and the Kummer exact sequence still hold, as do the primary-group structure, inverse-limit exact sequence
+\[
+ 0\longrightarrow M\longrightarrow S\longrightarrow T_pD\longrightarrow0,
+\]
+and transition control of Lemma~\ref{lem:transition}; their proofs do not use freeness of $B_n$. In particular $S/M\simeq\Z_p^d$, so $M$ is saturated in $S$ (the quotient has no $p$-torsion). The description of $C_n^{\rm lift}$ as the inverse image of $D_{\rm div}[p^n]$ also holds, but its freeness is no longer asserted.
+
+\begin{lemma}[Density tail with arbitrary image]\label{lem:arbtail}
+Choose $c\ge1$ such that $(1+p^c\Z_p)I\subset G$, which is possible by Bogomolov's homothety theorem \cite{bogomolov,baril}. Write $\tau_p(m)$ for the density of good places with $|A_v|\ge p^m$. For $m\ge1$,
+\[
+ \tau_p(m)=\mu_G\{g:v_p(\det(I-g))\ge m\}
+ \le \min\{1,2p^{c-\lceil m/2\rceil}\},
+\]
+where $\mu_G$ denotes normalized Haar measure. In particular $\tau_p(m)\to0$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:tail}, $|A_v|=p^{v_p(\det(I-g))}$ for Frobenius $g$. The congruence is measured in the actual finite image modulo $p^m$, so Chebotarev gives the first equality without any surjectivity assumption. Haar invariance permits averaging over an independent uniform scalar $z\in 1+p^c\Z_p$ in the expression $\det(I-zg)$. For fixed $g\in G$, dividing by the unit $\det(g)$ gives a monic quadratic polynomial in $z$ with coefficients in $\Z_p$. Its two roots (with multiplicities) in a finite extension of $\Q_p$ are integral. Use the extension of the valuation with $v_p(p)=1$. If the polynomial has valuation at least $m$, then $z$ has distance of valuation at least $m/2$ from at least one root. Any two $z\in\Z_p$ with this property for the same root are congruent modulo $p^{\lceil m/2\rceil}$. Thus the admissible $z$ lie in at most two such residue classes. Haar measure on $1+p^c\Z_p$ is the normalized additive measure on that coset (multiplication by its elements preserves additive measure). The claimed estimate follows by averaging and bounding the probability by $1$.
+\end{proof}
+
+\begin{lemma}[Rational evaluation with endomorphisms]\label{lem:rat}
+Let $U=S\otimes_{\Z_p}\Q_p$ and $\mathcal A=\operatorname{End}_K(E)\otimes_{\Z}\Q_p$. Regard $U$ and $V$ as $\mathcal A$-modules using the natural endomorphism actions. The $\Q_p$-span of evaluation on $H$ is exactly
+\[
+ \operatorname{span}_{\Q_p}\{f_h:h\in H\}
+   =\Hom_{\mathcal A}(U,V),\qquad f_h(u)=u(h).
+\]
+Moreover every element of the right side, after multiplication by a sufficiently large power of $p$, is an actual evaluation $f_h$.
+\end{lemma}
+\begin{proof}
+First identify $S$ with a submodule of continuous $H^1(K,T)$. For a compatible sequence of classes in $H^1(K,T/p^nT)$ choose compatible cocycles inductively: the reduction of a representative at level $n+1$ differs from the chosen level-$n$ representative by a coboundary, and its defining vector lifts to level $n+1$. The resulting inverse-limit cocycle is continuous. If every reduction of a $T$-valued cocycle is a coboundary, the sets of possible coboundary vectors in $T$ at each depth are nonempty nested closed subsets of the compact module $T$. Their intersection gives a single coboundary vector. This proves the identification. Tensoring gives an injection $U\hookrightarrow H^1(K,V)$: a $T$-valued cocycle which is a coboundary in $V$ becomes a coboundary in $T$ after multiplication by a power of $p$.
+
+On $H$, cocycle evaluation does not depend on representatives, since $H$ acts trivially on $V$. It is $\mathcal A$-linear in the class, by functoriality under endomorphisms and extension of scalars. The evaluation map on $H$ is additive in $h$. Its image $L$ is compact (evaluate on a finite basis of $U$ chosen from $S$) and hence a $\Z_p$-submodule, as a closed additive subgroup. Its rational span $W$ is $G$-stable under the action on the values in $V$: the cocycle conjugation identity gives $f_{\gamma h\gamma^{-1}}=\rho(\gamma) f_h$.
+
+Restriction $H^1(K,V)\to\Hom_{\rm cont}(H,V)$ is injective. Indeed, if a cocycle vanishes on $H$, it factors through $G$; for a central scalar $z\ne1$ in $G$, the identity $(z-1)u(g)=(g-1)u(z)$ shows that it is a coboundary over $\Q_p$. Such a scalar exists by Bogomolov's theorem. Consequently no nonzero element of $U$ is annihilated by every element of $W$.
+
+By Faltings's semisimplicity and endomorphism theorems \cite{faltings}, $V$ is a semisimple $G$-module and $\operatorname{End}_G(V)=\mathcal A$. For an elliptic curve, $\mathcal A$ is $\Q_p$ or the tensor product of an imaginary quadratic field with $\Q_p$; it is a finite product of fields. Write $\mathcal A=\prod_i A_i$. The corresponding pieces $V_i$ are simple pairwise nonisomorphic $G$-modules with $\operatorname{End}_G(V_i)=A_i$: otherwise the endomorphism algebra of a semisimple representation would have a noncommutative matrix factor or extra idempotents. If $U_i$ has dimension $m_i$ over $A_i$, then
+\[
+ \Hom_{\mathcal A}(U,V)\simeq\bigoplus_i V_i^{m_i}.
+\]
+In this semisimple representation, every $G$-linear map to $V$ is evaluation at some $u\in U$: choose an $A_i$-basis of each $U_i$ and use $\Hom_G(V_i,V_j)=0$ for $i\ne j$ and $\operatorname{End}_G(V_i)=A_i$. If $W$ were proper, a simple summand of a nonzero complement would yield a nonzero $G$-linear map to $V$ vanishing on $W$. The corresponding $u\ne0$ would contradict restriction injectivity. Thus $W$ is the full space. Finally a rational linear combination of actual evaluations becomes a $\Z_p$-linear combination after clearing denominators, and $L$ is a $\Z_p$-module. This gives the last assertion. The endomorphism-linear target is essential: replacing it by arbitrary $\Q_p$-linear maps would in general fail for CM.
+\end{proof}
+
+\begin{theorem}[All-prime vertical criterion and unbounded relative order]\label{thm:all}
+For every elliptic curve over a number field and every prime $p$, the natural densities $\delta_n=\operatorname{dens}(W_n)$ and $\delta_\infty=\operatorname{dens}(W_\infty)$ exist. For $n>a$,
+\[
+ |\delta_n-\delta_\infty|\le\tau_p(n-a+1).
+\]
+They satisfy $\delta_\infty=0$ if and only if $D$ is finite. More precisely, for every $s\in S\setminus M$ and every integer $j\ge1$, the set of good places where the image of $s$ in $A_v/\loc_v(M)$ has order at least $p^j$ has positive natural density. Thus membership of $s$ in $M$ is equivalent to local membership in $\loc_v(M)$ at a set of good places of density one. The set $\bigcup_{n\ge1}W_n$ also has a natural density, for every $p$.
+\end{theorem}
+\begin{proof}
+At any fixed level, choose a finite set of generators of $C_n$ and representatives for them and for generators of $B_n$. The joint cocycle and linear representation modulo $p^n$ cuts out a finite Galois extension. Even when its image is not the full semidirect product, the two local images are determined by its Frobenius conjugacy class via Lemma~\ref{lem:local}. Thus $W_n$ has a natural density. The symmetric difference $W_n\triangle W_\infty$ is contained in the tail set $\{|A_v|\ge p^{n-a+1}\}$ by Lemma~\ref{lem:transition}. The upper and lower densities of $W_\infty$ are trapped within $\tau_p(n-a+1)$ of $\delta_n$ for each $n>a$. By Lemma~\ref{lem:arbtail} they coincide and the claimed error bound follows. If $D$ is finite, then $T_pD=0$ and $S=M$, hence $W_\infty$ is empty.
+
+Now take $s\in S\setminus M$. Since $S/M$ is torsion-free, its class remains nonzero modulo $M\otimes\Q_p$ in $U$. The latter subspace is an $\mathcal A$-submodule. Since $\mathcal A$ is a product of fields and $V$ is faithful over it, there is an $\mathcal A$-linear map $U\to V$ vanishing on $M\otimes\Q_p$ but not on $s$. Lemma~\ref{lem:rat} supplies $h\in H$ whose evaluation has these properties. Choose a $\Z_p$-basis of the free part of $M$ and let $p^t$ be the exponent of its finite torsion part. Write $s(h)\in p^bT\setminus p^{b+1}T$. For any $m\ge b+t+j$, consider the joint finite representation on $T/p^mT$ with the cocycles of $s$ and these free Mordell--Weil generators. The image of $h$ has linear part $I$, all the free Mordell--Weil evaluations zero, and evaluation of $s$ of order $p^{m-b}$. The entire conjugacy class has the same properties: with linear part $I$ the translation evaluations change only by simultaneous multiplication by an invertible matrix. Chebotarev gives a set of positive density of good places with this class. There the free Mordell--Weil generators vanish in $Q_{v,m}$, while the torsion part has exponent at most $p^t$. Thus the relative image of $s$ in $Q_{v,m}/\loc_v(B_m)$ has order at least $p^{m-b-t}\ge p^j$. The compatible map from $A_v/\loc_v(M)$ onto that quotient shows that the relative order in $A_v$ is at least as large. This also gives excess in $W_n$ for every $n\ge m$ by reducing the image of $s$ to level $m$.
+
+The relative-order set has a density, not merely positive lower density: the condition that the order of the level-$n$ image of $s$ is at least $p^j$ is a finite Frobenius condition. It agrees with the condition in $A_v/\loc_v(M)$ whenever $e_v\le n$, and the density of the exceptional tail tends to zero. The same upper/lower-density argument applies. If $d>0$ choose such an $s$ from the nonzero quotient $S/M$, and take $j=1$ to prove $\delta_\infty>0$.
+
+Finally, write $Y_N=\bigcup_{1\le n\le N}W_n$. This has a density because it is a finite union of finite Frobenius conditions. For $N>a$, if $e_v\le N-a$, then every $W_n$ with $n\ge N$ agrees at $v$ with $W_\infty$, and $W_N$ is among the sets defining $Y_N$. Hence $(\bigcup_n W_n)\setminus Y_N$ is contained in the same tail $\{|A_v|\ge p^{N-a+1}\}$. The tail tends to zero, giving the claimed density of the union.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:all} is a support-type result for classes in the \emph{pro-Selmer group}, not just for actual rational points. It says that hypothetical divisible Sha classes cannot have uniformly bounded relative order at almost all reductions. It does not bound the relative orders from above using arithmetic independent of Sha; that is precisely the missing direction. The reduction-selection method is closely related to classical Kummer and support-problem results \cite{bgk,weston,gg}; in particular the semisimple evaluation argument is not new in principle. Here it is applied to the saturated inclusion $M\subset S$ and the density--depth transition, including split CM endomorphism algebras and exceptional primes.
+\end{remark}
+
+\begin{theorem}[Fixed-depth certificate for an open matrix image]\label{thm:open}
+Suppose the $p$-adic image contains $I+p^kM_2(\Z_p)$ for some $k\ge1$. This holds at every $p$, including $2$, for a non-CM elliptic curve by Serre's theorem. Let $p^t$ be the exponent of $E(K)[p^\infty]$ (take $t=0$ if it is trivial). Set
+\[
+ N=2k+t+1,\qquad
+ \eta=\frac{1}{|\GL_2(R_N)|p^{2N(r+1)}}.
+\]
+If $D$ is infinite, $\delta_n\ge\eta$ for every $n\ge N$ and $\delta_\infty\ge\eta$. In particular, $\delta_N<\eta$ proves finiteness of $D$. The depth and threshold do not depend on the unknown divisible rank or finite Sha exponent.
+\end{theorem}
+\begin{proof}
+Assume $d>0$. Choose $s\in S$ lifting a basis element of $T_pD$. Its level-$N$ image maps to an element of exact order $p^N$ in $D_N$. Together with the Kummer classes of $r$ free Mordell--Weil generators, it spans a free submodule $C\simeq R_N^{r+1}$ of $C_N$: a relation projects to the order-$p^N$ element of $D_N$, forcing its coefficient to vanish, and the remaining free Kummer classes are independent. Put $R=R_N$, $V_N=R^2$, $H_N=\ker\rho_{E,p^N}$ and $G_N'=\rho_{E,p^N}(G_K)$. The central scalar $z=(1+p^k)I$ in $G_N'$ kills $H^1(G_N',V_N)$ by $z-I=p^kI$, using the cocycle identity from Lemma~\ref{lem:eval}. Hence the kernel of restriction to $H_N$ is killed by $p^k$, by inflation--restriction.
+
+Let $U_0=\Hom_R(C,R)$ and let $W\subset U_0^2$ be the image of evaluation on $H_N$. It is an $R$-submodule stable under the actual Galois image. Let $U_1\subset U_0$ be generated by both coordinate projections of $W$. The annihilator of $U_1$ in $C$ is exactly the restriction kernel, and is contained in $C[p^k]$. Finite character duality gives $p^kU_0\subset U_1$. For every matrix unit $e_{ij}$, the image contains $I+p^ke_{ij}$, so $W$ is stable under $p^ke_{ij}$. Applying these units to elements of $W$ and summing shows that $p^kU_1\times p^kU_1\subset W$. In particular $p^{2k}U_0^2\subset W$.
+
+There is therefore $h\in H_N$ evaluating to zero on all $r$ free Mordell--Weil generators and to $(p^{2k},0)$ on the chosen class of $s$. Use a joint finite representation from these $r+1$ cocycles. Its image has order at most $|\GL_2(R_N)|p^{2N(r+1)}$. The conjugacy class of the image of $h$ has proportion at least $\eta$. For its good Frobenius places the local target is $V_N$, the free Mordell--Weil image vanishes, and the image of $s$ has order $p^{N-2k}=p^{t+1}$, too large to belong to the rational torsion image. Thus $W_N$ has density at least $\eta$, and since this is a liftable class, the same set is contained in all $W_n$ for $n\ge N$ and in $W_\infty$. This proves the certificate.
+\end{proof}
+
+\paragraph{What changes horizontally at exceptional primes.}
+For arbitrary $p$, the Nakayama argument in Theorem~\ref{thm:horizontal} still gives
+\[
+ \operatorname{dens}\!\left(\bigcup_n W_n\right)
+ \le\operatorname{dens}\{v:\loc_v(B_1)\ne Q_{v,1}\}
+ \le\mu_G\{g:\det(I-g)\equiv0\pmod p\}.
+\]
+The first density exists by Theorem~\ref{thm:all}; the middle one is a finite Frobenius condition. Neither the proportions $\alpha_p,\beta_p$ nor the independent-translation model used in the original level-one law may be substituted for the actual joint image here. For example, over a field containing $E[p]$ the mod-$p$ linear image is trivial, so the one-dimensional-cokernel proportion is $0$ and the two-dimensional proportion is $1$, rather than the full-image values. Rational $p$-torsion also changes $B_1$ itself. This is a counterexample to extending those input distributions, not a counterexample to the stated full-image theorem or a claim of an elliptic curve with infinite Sha. For a fixed non-CM curve the exceptional set of $p$ is finite; for CM the full-image horizontal asymptotic does not apply. The new vertical criterion covers those primes but supplies no corresponding all-prime horizontal sparsity theorem.
+\section{Scope, failed implications, and next step}\label{sec:scope}
+Theorems \ref{thm:law}, \ref{thm:vertical}, and \ref{thm:horizontal} are relative-localization statements for a fixed elliptic curve, not statements about distribution of the Selmer ranks of twists. In the audit the following distinctions are essential.
+
+\paragraph{Independence and local quotient.} At an odd full-image prime the proof of Lemma~\ref{lem:eval} genuinely establishes independence after passing to the finite torsion field; it does not assume independence of arbitrary lifts. At a general prime, $H^1(G_n',V_n)$ need not vanish by the scalar argument, and the full matrix-unit argument need not apply. The new proofs use rational restriction injectivity and the endomorphism-linear target, or the bounded loss $p^{2k}$ in Theorem~\ref{thm:open}. The local quotient at good places away from $p$ is the unramified Kummer image, not the group of local torsors. A nonfree class contributes a uniform vector in $p^{n-b_i}Q_g$, not a uniform vector in $Q_g[p^{b_i}]$; those groups can be different, for example $Q_g=\Z/p\Z$, $b_i=1<n$.
+
+\paragraph{Depth and prime uniformity.} The sets $W_n$ need not be assumed nested. The tail estimate compares them with a single limiting set; no interchange of an infinite sum with prime density is used. The all-depth union has a density by the new finite-union approximation. The horizontal bound $3p^{-(r+1)}$ requires mod-$p$ surjectivity and $p$ odd; its derivation does not require full $p$-adic surjectivity. It is summable for $r\ge1$ outside a finite exceptional set for a fixed non-CM curve; there is no corresponding claim for CM curves. A convergent sum of positive densities is compatible with infinitely many nonzero densities, even under independence. The scaled level-one criterion is merely a recoding of finite prime support, not a proof of it.
+
+\paragraph{Priority and exact overlap.} Klagsbrun--Mazur--Rubin \cite[Props.~9.3--9.4]{kmr} already prove the mod-$p$ evaluation isomorphism and localization-rank distributions. The level-one formula here is a relative-subspace specialization of that mechanism, not a new prime-selection theorem. Banaszak--Gajda--Kraso\'n \cite[Lem.~2.13, Thms.~2.9, 3.1]{bgk} already use the semisimple restriction argument and reduction selection for general Mordell--Weil systems; Weston \cite{weston} and Gajda--G\'ornisiewicz \cite{gg} establish closely related support principles for reductions of rational points. The rational evaluation lemma here is a direct variant of that established method; the particular statement on the saturated pro-Selmer quotient, its natural-density limit and relative-order tails are the specialization/extension proved here. Lombardo--Perucca \cite{lp} use $p$-adic measure and finite-level approximation for orders of reductions of points. Our determinant-tail computation and the distinction between finite reduced Sha and divisible Sha supply a different application, not a new general density method. Lombardo--Tronto \cite{lt} provide effective Kummer degree bounds for rational points, which cannot be applied to an unproved identification of the pro-Selmer group with Mordell--Weil.
+
+Kim's preprint \cite[Thms.~1.1, 4.7]{kim} (version 2, 24 October 2026) translates primary finiteness in its stated setting into conditions on derived Heegner points over ring class fields, including reduction tests. Its nontrivial arithmetic inputs are Kolyvagin systems and Heegner points, rather than the relative localization of every Selmer class over the base field. It is closer to an arithmetic attack on the conjecture than the present criteria; neither is a proof of finiteness in arbitrary rank and over arbitrary number fields. Banwait \cite{banwait} and Chang--Xiao \cite{cx} give distinct $p$-adic $L$-function and finite-prime results in CM rank two. A September 2026 preprint announces a $2$-converse in low Selmer corank and a Goldfeld density result \cite{goldfeld}; it is not used here, nor does its stated scope settle this fixed-curve conjecture. The current problem register \cite{jsp,mathdb} continues to pose the universal problem. No exact prior statement of the combined prime-power density law and all-prime limit was located in this targeted search through 12 December 2026, but the overlap with established machinery is substantial. Priority and independent publishability are not established. This note should not be submitted as a major new theorem without a specialist comparison and an additional arithmetic advance.
+
+The approach began by trying to deduce the disappearance of divisible classes from duality and localization. The Cassels--Tate pairing has the divisible subgroup as its radical \cite{cassels,ps}; it is not legitimate to assume nondegeneracy on the full group. Pure abstract torsion and pairing arguments do not remove that radical: $(\Q_p/\Z_p)^2$ with zero pairing has finite $m$-torsion and radical equal to its divisible subgroup. Nor do they control prime support: $\bigoplus_p (\Z/p\Z)^2$ with the direct sum of perfect alternating pairings into $\Q/\Z$ has finite $m$-torsion, zero radical, and infinitely many nonzero primary components. These are algebraic examples, not asserted realizations as Tate--Shafarevich groups.
+
+A second attempt was to use auxiliary-prime detection to rule out such behavior. Corollary~\ref{cor:witness} supplies optimal finite-level detection but Corollary~\ref{cor:fixed} shows that fixed auxiliary places cannot work at all levels. Theorem~\ref{thm:vertical} identifies the missing vertical assertion exactly: a genuinely arithmetic reason for the excess densities to tend to zero (or to fall below the stated threshold). Chebotarev alone supplies a positive lower bound under hypothetical divisibility, not the needed upper bound independent of the exponent of the finite reduced group. For the horizontal assertion, Theorem~\ref{thm:horizontal} shows that for a fixed non-CM curve, finite support outside the finite exceptional Galois-image set is equivalent to $p^{r+1}\delta_1\to0$. Unscaled densities are small regardless of the support. Convergence of the sum of the individual upper bounds is not a claim about the density of a countable union of prime sets, which would require additional uniformity.
+
+The best next target is an arithmetic estimate, independent of unknown Sha data, on the image of the inverse-limit Selmer group relative to global points at good places. One possible route is higher-rank global cohomological classes with a proven nonzero determinant and compatible local reciprocity, yielding a rank bound on $S$ and an integral bound uniform outside finitely many $p$. Merely constructing local test primes, or assuming a regulator nonzero without proof, does not yield such a bound. The all-prime criterion of Theorem~\ref{thm:all} now treats exceptional primes and CM for detection; however, a nonzero relative order is possible under a hypothetical divisible subgroup, and neither the new certificate nor the tail bound rules it out. The best concrete arithmetic lead in the reviewed literature is to combine Kim's derived-Heegner-point criterion with a proof of the required Mordell--Weil dependence, or to construct a higher-rank Euler/Kolyvagin system with a provably nonzero determinant. No such step is established here. No new instance of primary finiteness beyond established cases is claimed.
+
+\paragraph{AI assistance disclosure.} This research note was developed substantially with ChatGPT (GPT-6.2). The AI performed the public literature search, proposed and checked the arguments and counterexamples, audited the first manuscript, and drafted and typeset this revision. There has been no independent human referee verification. No external submission, posting, or contact was made. No external code was installed or downloaded. The two email addresses above are the requested contact line, not a claim of independently verified authorship or affiliation.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{mathdb} MathDB, \emph{Finiteness of the Tate--Shafarevich group of an elliptic curve}, problem 355259, \href{https://mathdb.com/p/355259/shafarevich-tate-finiteness-conjecture-for-elliptic-curves}{MathDB problem page} (accessed 12 Dec. 2026).
+\bibitem{jsp} The Justin Sun Prize, \emph{MathDB cooperation pilot}, register JSP-001043, \href{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}{public pilot register} (accessed 12 Dec. 2026).
+\bibitem{cassels} J. W. S. Cassels, Arithmetic on curves of genus 1. IV. Proof of the Hauptvermutung, \emph{J. Reine Angew. Math.} \textbf{211} (1962), 95--112. \href{https://doi.org/10.1515/crll.1962.211.95}{doi:10.1515/crll.1962.211.95}.
+\bibitem{gz} B. H. Gross and D. B. Zagier, Heegner points and derivatives of $L$-series, \emph{Invent. Math.} \textbf{84} (1986), 225--320. \href{https://doi.org/10.1007/BF01388809}{doi:10.1007/BF01388809}.
+\bibitem{kol} V. A. Kolyvagin, Finiteness of $E(\Q)$ and $\Sha(E,\Q)$ for a subclass of Weil curves, \emph{Math. USSR-Izv.} \textbf{32} (1989), 523--541. \href{https://doi.org/10.1070/IM1989v032n03ABEH000779}{doi:10.1070/IM1989v032n03ABEH000779}.
+\bibitem{serre} J.-P. Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques, \emph{Invent. Math.} \textbf{15} (1972), 259--331.
+\bibitem{ps} B. Poonen and M. Stoll, The Cassels--Tate pairing on polarized abelian varieties, \emph{Ann. of Math.} \textbf{150} (1999), 1109--1149. \href{https://doi.org/10.2307/121064}{doi:10.2307/121064}.
+\bibitem{mr} B. Mazur and K. Rubin, \emph{Kolyvagin Systems}, Mem. Amer. Math. Soc. \textbf{168} (2004), no. 799, especially \S3.6.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin, A Markov model for Selmer ranks in families of twists, \emph{Compos. Math.} \textbf{150} (2014), 1077--1106. \href{https://arxiv.org/abs/1303.6507}{arXiv:1303.6507}; \href{https://doi.org/10.1112/S0010437X13007896}{doi:10.1112/S0010437X13007896}.
+\bibitem{sw} W. Stein and C. Wuthrich, Algorithms for the arithmetic of elliptic curves using Iwasawa theory, authors' paper page, \url{https://www.wstein.org/papers/shark/}.
+\bibitem{banwait} B. S. Banwait, Second derivatives of $p$-adic $L$-functions and the Shafarevich--Tate group of rank-two CM elliptic curves, preprint, 8 Sept. 2026. \href{https://arxiv.org/abs/2609.08431}{arXiv:2609.08431}.
+\bibitem{cx} X. Chang and Y. Xiao, The $p$-primary Tate--Shafarevich groups of the rank-two CM elliptic curve $y^2=x^3+39x$ for primes $p<30000$, preprint, 28 Nov. 2026. \href{https://arxiv.org/abs/2611.38422}{arXiv:2611.38422}.
+
+\bibitem{bogomolov} F. A. Bogomolov, Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques, \emph{C. R. Acad. Sci. Paris S\'er. A-B} \textbf{290} (1980), 701--703.
+\bibitem{faltings} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.} \textbf{73} (1983), 349--366; erratum, \textbf{75} (1984), 381.
+\bibitem{baril} F. Baril Boudreau and S. Petersen, Abelian varieties with homotheties, preprint, 17 Nov. 2026, Thm.~1.1 (statement of Bogomolov's theorem), \href{https://arxiv.org/abs/2611.22466}{arXiv:2611.22466}.
+\bibitem{bgk} G. Banaszak, W. Gajda and P. Kraso\'n, Detecting linear dependence by reduction maps, \emph{J. Number Theory} \textbf{115} (2005), 322--342. \href{https://arxiv.org/abs/math/0407249}{arXiv:math/0407249}.
+\bibitem{weston} T. Weston, Kummer theory of abelian varieties and reductions of Mordell--Weil groups, \emph{Acta Arith.} \textbf{110} (2003), 77--88. \href{https://arxiv.org/abs/math/0208118}{arXiv:math/0208118}.
+\bibitem{gg} W. Gajda and K. G\'ornisiewicz, Linear dependence in Mordell--Weil groups, \emph{J. Reine Angew. Math.} \textbf{630} (2009), 219--233. \href{https://doi.org/10.1515/CRELLE.2009.039}{doi:10.1515/CRELLE.2009.039}.
+\bibitem{lp} D. Lombardo and A. Perucca, Reductions of points on algebraic groups, \emph{J. Inst. Math. Jussieu} (2021), \href{https://doi.org/10.1017/S1474748019000598}{doi:10.1017/S1474748019000598}; \href{https://arxiv.org/abs/1612.02847}{arXiv:1612.02847}.
+\bibitem{lt} D. Lombardo and S. Tronto, Effective Kummer theory for elliptic curves, \emph{Int. Math. Res. Not.} (2022), 17662--17712. \href{https://doi.org/10.1093/imrn/rnab216}{doi:10.1093/imrn/rnab216}.
+\bibitem{kim} C.-H. Kim, On the arithmetic of Tate--Shafarevich groups via Kolyvagin's conjecture, preprint, v2, 24 Oct. 2026, \href{https://arxiv.org/html/2609.15328v2}{arXiv:2609.15328v2}.
+\bibitem{goldfeld} Goldfeld's analytic density conjecture and the 2-converse for elliptic curves, preprint, 23 Sept. 2026, \href{https://github.com/openai/math/tree/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-September-23-2026}{public manuscript}; announced result, not an input to the present proofs.
+\end{thebibliography}
+\endgroup
+\end{document}
